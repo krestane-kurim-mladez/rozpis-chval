@@ -8,6 +8,3 @@
 - `widget.js` – vložitelný widget „Tento týden“ pro hlavní web.
 - `ai-proxy-worker.js` – volitelný Cloudflare Worker proxy pro AI vyhledávání podle tématu (drží API klíč mimo prohlížeč).
 
-## Zapojení AI vyhledávání podle tématu
-1. Nasaď `ai-proxy-worker.js` jako Cloudflare Worker a nastav v něm secret `GEMINI_API_KEY`.
-2. Zkopíruj URL Workera do konstanty `AI_ENDPOINT` v souboru `zpevnik.html`.
