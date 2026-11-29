@@ -119,6 +119,7 @@
 <div class="wrap">
   <header class="top">
     <a class="back" href="https://krestane-kurim-mladez.github.io/web/">← Zpět na web</a>
+    <a class="back" href="./zpevnik.html">Zpěvník →</a>
   </header>
 
   <h1>Chvály na mládeži</h1>
@@ -263,7 +264,7 @@ const PASSWORD_HASH = "8beb238f9f850370f80f4ba670004705e1fc3430a5ef059398bd353d7
 const LEADERS = ["Sasha Iliushchenko", "Grace Kolaříková"];
 // Odkaz na text písně ve zpěvníku. Prázdné = písně nejsou proklikávací. {id} se nahradí číslem písně.
 // Příklad: "../zpevnik.html#{id}"
-const SONG_LINK = "";
+const SONG_LINK = "./zpevnik.html#{id}";
 // Kam se nahrává soubor s daty (větev případně změň na master)
 const GITHUB_REPO = "krestane-kurim-mladez/rozpis-chval";
 const GITHUB_BRANCH = "main";
@@ -311,9 +312,9 @@ function entry(date){
 
 /* ====== VYKRESLENÍ ====== */
 function songLine(s){
-  const title = s.content
-    ? `<a href="#" onclick="openReader(${s.id});return false">${esc(s.title)}</a>`
-    : SONG_LINK ? `<a href="${esc(SONG_LINK.replace("{id}",s.id))}">${esc(s.title)}</a>` : esc(s.title);
+  const title = SONG_LINK
+    ? `<a href="${esc(SONG_LINK.replace("{id}",s.id))}">${esc(s.title)}</a>`
+    : s.content ? `<a href="#" onclick="openReader(${s.id});return false">${esc(s.title)}</a>` : esc(s.title);
   const key = s.key ? s.key + (s.capo ? " · " + s.capo : "") : "";
   return `<li><span class="t">${title}${s.sub?`<span class="s">${esc(s.sub)}</span>`:""}</span><span class="k">${esc(key)}</span></li>`;
 }

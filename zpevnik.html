@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zpěvník | Křesťané Kuřim – Mládež</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Jemné posuvníky pro moderní vzhled */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.7);
+    }
+
+    /* Režim promítání (Presenter mode) */
+    body.projection-mode {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.projection-mode .hide-in-projection {
+      display: none !important;
+    }
+    body.projection-mode .projection-container {
+      max-width: 100% !important;
+      padding: 2rem 3rem !important;
+      margin: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #000000 !important;
+    }
+
+    /* Tiskové styly */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Horní lišta (Header) -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 hide-in-projection no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Logo a název -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="resetToHome()">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">Zpěvník chval</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Křesťané Kuřim • Mládež</p>
+        </div>
+      </div>
+
+      <!-- Pravé ovládací prvky -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="./" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium text-sm transition">
+          Rozpis
+        </a>
+        <!-- Tlačítko Setlist (mobilní + desktop) -->
+        <button onclick="toggleSetlistDrawer()" class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+          </svg>
+          <span class="hidden sm:inline">Setlist</span>
+          <span id="setlist-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-indigo-600 rounded-full">0</span>
+        </button>
+
+        <!-- Přepínač Dark Mode -->
+        <button onclick="toggleDarkMode()" title="Přepnout světlý/tmavý režim" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Plovoucí tlačítko pro ukončení režimu promítání -->
+  <div id="projection-exit-bar" class="hidden fixed top-4 right-4 z-50 flex items-center gap-2 bg-slate-900/90 border border-slate-700 px-3 py-2 rounded-2xl shadow-2xl">
+    <button onclick="navigateSetlist(-1)" class="p-2 text-slate-300 hover:text-white rounded-xl hover:bg-slate-800" title="Předchozí píseň v setlistu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button onclick="changeFontSize(-2)" class="px-2.5 py-1 text-sm font-bold text-slate-200 hover:bg-slate-800 rounded-lg">A-</button>
+    <button onclick="changeFontSize(2)" class="px-2.5 py-1 text-sm font-bold text-slate-200 hover:bg-slate-800 rounded-lg">A+</button>
+    <button onclick="navigateSetlist(1)" class="p-2 text-slate-300 hover:text-white rounded-xl hover:bg-slate-800" title="Další píseň v setlistu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="w-px h-5 bg-slate-700 mx-1"></div>
+    <button onclick="toggleProjectionMode()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold rounded-xl transition">
+      Ukončit promítání (Esc)
+    </button>
+  </div>
+
+  <!-- Hlavní obsah -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+
+    <!-- Levý panel: Vyhledávání a seznam písní -->
+    <aside id="sidebar-panel" class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 hide-in-projection no-print">
+      <!-- Vyhledávací pole -->
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="relative">
+          <svg class="w-5 h-5 absolute left-3.5 top-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Hledat název, text nebo číslo..."
+            oninput="filterSongs()"
+            class="w-full pl-10 pr-9 py-2.5 bg-slate-100 dark:bg-slate-800 border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 focus:ring-2 focus:ring-indigo-500/20 rounded-xl text-sm transition outline-none"
+          />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- AI: písně podle tématu -->
+        <div id="ai-panel" class="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/40 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Písně podle tématu (AI)</span>
+            <button id="ai-clear" onclick="aiClear()" class="hidden text-xs text-slate-500 dark:text-slate-400 underline">zrušit výběr</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="aiTheme('Jak dávat')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-900 hover:bg-indigo-100 dark:hover:bg-slate-700">Jak dávat</button>
+            <button onclick="aiTheme('Jak přijímat')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-900 hover:bg-indigo-100 dark:hover:bg-slate-700">Jak přijímat</button>
+            <button onclick="aiTheme('Ježíš jako největší dar / Jan 3:16')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-900 hover:bg-indigo-100 dark:hover:bg-slate-700">Ježíš – největší dar (Jan 3:16)</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="ai-input" type="text" placeholder="Nebo napiš vlastní téma…" onkeydown="if(event.key==='Enter')aiTheme()" class="flex-1 min-w-0 px-3 py-2 bg-white dark:bg-slate-900 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/30 border border-slate-200 dark:border-slate-700" />
+            <button id="ai-go" onclick="aiTheme()" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Najít</button>
+          </div>
+          <p id="ai-status" class="text-xs text-slate-500 dark:text-slate-400"></p>
+        </div>
+
+        <!-- Filtry: Téma a Tónina -->
+        <div class="grid grid-cols-2 gap-2">
+          <select id="category-filter" onchange="filterSongs()" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500/30">
+            <option value="all">Všechna témata</option>
+            <option value="Chvály">Chvály & Uctívání</option>
+            <option value="Vánoce">Vánoce</option>
+            <option value="Velikonoce">Velikonoce & Kříž</option>
+            <option value="Žalmy">Žalmy</option>
+          </select>
+
+          <select id="key-filter" onchange="filterSongs()" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500/30">
+            <option value="all">Všechny tóniny</option>
+            <option value="C">Tónina C / Am</option>
+            <option value="D">Tónina D / Hm</option>
+            <option value="E">Tónina E / C#m</option>
+            <option value="F">Tónina F / Dm</option>
+            <option value="G">Tónina G / Em</option>
+            <option value="A">Tónina A / F#m</option>
+            <option value="bez">Bez akordů</option>
+          </select>
+        </div>
+
+        <!-- Rychlý abecední filtr -->
+        <div id="alphabet-bar" class="flex flex-wrap gap-1 pt-1"></div>
+      </div>
+
+      <!-- Seznam písní -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col flex-1 max-h-[calc(100vh-19rem)]">
+        <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span id="song-count-label">Načítám písně…</span>
+          <span id="sort-label">Řazeno abecedně</span>
+        </div>
+        <div id="song-list" class="divide-y divide-slate-100 dark:divide-slate-800/80 overflow-y-auto flex-1">
+          <!-- Dynamicky generováno JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Pravý panel: Detail písně -->
+    <section id="song-detail-section" class="flex-1 min-w-0 flex flex-col">
+      <!-- Prázdný stav / Úvodní obrazovka -->
+      <div id="empty-state" class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center flex flex-col items-center justify-center flex-1">
+        <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold mb-2">Vítejte ve zpěvníku chval</h2>
+        <p class="text-slate-500 dark:text-slate-400 max-w-md text-sm mb-6">
+          Vyberte píseň ze seznamu vlevo, vyhledejte ji podle názvu či úryvku textu nebo si sestavte vlastní setlist na dnešní setkání.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="selectSongById(1)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium shadow-sm transition">
+            Otevřít první píseň
+          </button>
+          <button onclick="toggleSetlistDrawer()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium transition">
+            Otevřít Setlist
+          </button>
+        </div>
+      </div>
+
+      <!-- Karta detailu písně -->
+      <div id="song-viewer" class="hidden bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col projection-container">
+        
+        <!-- Hlavička písně a nástroje -->
+        <div class="p-4 sm:p-6 border-b border-slate-200 dark:border-slate-800 space-y-4 hide-in-projection no-print">
+          <!-- Zpět na mobilu + Název + Přidat do setlistu -->
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <button onclick="backToListMobile()" class="lg:hidden mt-1 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="detail-number" class="px-2 py-0.5 text-xs font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#1</span>
+                  <span id="detail-category" class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Chvály</span>
+                  <span id="detail-capo" class="hidden px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300">Capo 2</span>
+                </div>
+                <h2 id="detail-title" class="text-xl sm:text-2xl font-bold mt-1.5 text-slate-900 dark:text-white">Název písně</h2>
+                <p id="detail-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="toggle-setlist-btn" onclick="toggleCurrentSongInSetlist()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span id="toggle-setlist-text">Do setlistu</span>
+              </button>
+              <button onclick="copySongText()" title="Zkopírovat text písně" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Nástrojová lišta pro muzikanty a promítání -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            
+            <!-- Transpozice -->
+            <div id="transpose-controls" class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1">
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 px-2">Tónina: <strong id="current-key-display" class="text-slate-900 dark:text-white">A</strong></span>
+              <button onclick="transpose(-1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white dark:bg-slate-700 shadow-sm hover:bg-indigo-50 dark:hover:bg-slate-600 font-bold text-sm transition" title="Snížit o půltón">−</button>
+              <span id="transpose-steps" class="px-2 text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">0</span>
+              <button onclick="transpose(1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white dark:bg-slate-700 shadow-sm hover:bg-indigo-50 dark:hover:bg-slate-600 font-bold text-sm transition" title="Zvýšit o půltón">+</button>
+              <button onclick="resetTranspose()" id="reset-transpose-btn" class="hidden ml-1 px-2 py-1 text-xs text-slate-500 hover:text-slate-800 dark:hover:text-white">Reset</button>
+            </div>
+
+            <!-- České / Mezinárodní značení H / B -->
+            <button id="notation-btn" onclick="toggleNotation()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition" title="Přepnout české (H/B) a mezinárodní (B/Bb) značení">
+              Značení: <span id="notation-label" class="text-indigo-600 dark:text-indigo-400">CZ (H/B)</span>
+            </button>
+
+            <!-- Skrýt / Zobrazit akordy -->
+            <button id="toggle-chords-btn" onclick="toggleChordsVisibility()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">
+              Akordy: <span id="chords-state-label" class="text-emerald-600 dark:text-emerald-400">Zobrazeny</span>
+            </button>
+
+            <!-- Velikost písma -->
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1">
+              <button onclick="changeFontSize(-1)" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-slate-700 text-xs font-bold transition">A-</button>
+              <span id="font-size-label" class="px-1.5 text-xs text-slate-500">16px</span>
+              <button onclick="changeFontSize(1)" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-slate-700 text-xs font-bold transition">A+</button>
+            </div>
+
+            <!-- Autoscroll -->
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 gap-1">
+              <button id="autoscroll-btn" onclick="toggleAutoScroll()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                <span id="autoscroll-label">Rolování</span>
+              </button>
+              <select id="scroll-speed" class="bg-transparent text-xs font-medium pr-1 outline-none text-slate-600 dark:text-slate-300" title="Rychlost rolování">
+                <option value="1">1x</option>
+                <option value="2" selected>2x</option>
+                <option value="3">3x</option>
+                <option value="5">4x</option>
+              </select>
+            </div>
+
+            <!-- Režim promítání -->
+            <button onclick="toggleProjectionMode()" class="ml-auto px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+              <span>Promítání</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Samotný text a akordy písně -->
+        <div id="song-content-area" class="p-5 sm:p-8 leading-relaxed select-text transition-all" style="font-size: 16px;">
+          <!-- Dynamicky vykreslený obsah -->
+        </div>
+
+        <!-- Spodní navigace v Setlistu (pokud je aktivní) -->
+        <div id="setlist-bottom-nav" class="hidden p-4 bg-indigo-50/70 dark:bg-indigo-950/30 border-t border-indigo-100 dark:border-indigo-900/50 flex items-center justify-between gap-4 hide-in-projection no-print">
+          <button id="prev-setlist-btn" onclick="navigateSetlist(-1)" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 shadow-sm text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>Předchozí v setlistu</span>
+          </button>
+          <span id="setlist-position-indicator" class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Píseň 1 z 3</span>
+          <button id="next-setlist-btn" onclick="navigateSetlist(1)" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white shadow-sm text-sm font-medium hover:bg-indigo-500 disabled:opacity-40 transition">
+            <span>Další v setlistu</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Postranní panel (Drawer) pro Setlist -->
+  <div id="setlist-backdrop" onclick="toggleSetlistDrawer()" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 transition-opacity"></div>
+  <aside id="setlist-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <h3 class="font-bold text-lg">Můj Setlist</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Pořadí písní uložené v tomto zařízení</p>
+      </div>
+      <button onclick="toggleSetlistDrawer()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="setlist-items" class="flex-1 overflow-y-auto p-4 space-y-2">
+      <!-- Položky setlistu -->
+    </div>
+
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 flex items-center justify-between gap-2">
+      <button onclick="clearSetlist()" class="px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-xl transition">
+        Vymazat vše
+      </button>
+      <button onclick="startSetlistPresentation()" id="start-setlist-btn" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-xl shadow-sm transition disabled:opacity-50">
+        Spustit od 1. písně
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast oznámení -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Zkopírováno do schránky
+  </div>
+
+  <script src="./zpevnik-data.js"></script>
+  <script>
+    // =========================================================================
+    // 1. DATABÁZE PÍSNÍ (načtena ze sdíleného zpevnik-data.js)
+    // =========================================================================
+    const SONGS_DB = (Array.isArray(window.ZPEVNIK_DATA) ? window.ZPEVNIK_DATA : []).map((s, idx) => ({
+      id: Number(s.id ?? idx + 1),
+      title: s.title || "",
+      subtitle: s.subtitle || s.sub || "",
+      key: (!s.key || s.key === "bez") ? "bez" : s.key,
+      capo: s.capo || "",
+      category: s.category || "Chvály",
+      content: s.content || ""
+    }));
+
+    // =========================================================================
+    // 2. STAV APLIKACE
+    // =========================================================================
+    let state = {
+      selectedSongId: null,
+      transposeSteps: 0,
+      showChords: true,
+      useCzechNotation: true, // true: H / B, false: B / Bb
+      fontSize: 16,
+      isAutoScrolling: false,
+      scrollInterval: null,
+      isProjectionMode: false,
+      activeLetter: 'ALL',
+      setlist: JSON.parse(localStorage.getItem('kurim_zpevnik_setlist') || '[]')
+    };
+
+    // =========================================================================
+    // 3. INICIALIZACE A TÉMA
+    // =========================================================================
+    function init() {
+      // Načtení preferovaného tématu (Dark / Light)
+      const savedTheme = localStorage.getItem('kurim_zpevnik_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+
+      renderAlphabetBar();
+      filterSongs();
+      updateSetlistUI();
+
+      // Otevření konkrétní písně z URL (#15 nebo ?song=15)
+      const params = new URLSearchParams(window.location.search);
+      const qSong = parseInt(params.get("song") || "", 10);
+      const hSong = parseInt((window.location.hash || "").replace(/^#/, ""), 10);
+      const targetId = !isNaN(qSong) ? qSong : (!isNaN(hSong) ? hSong : null);
+      if (targetId && SONGS_DB.some(s => s.id === targetId)) {
+        selectSongById(targetId);
+      }
+
+      // Klávesové zkratky
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.isProjectionMode) {
+          toggleProjectionMode();
+        }
+      });
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('kurim_zpevnik_theme', isDark ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // 4. VYHLEDÁVÁNÍ, FILTROVÁNÍ A SEZNAM PÍSNÍ
+    // =========================================================================
+    function normalizeText(str) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function renderAlphabetBar() {
+      const letters = ['ALL', 'B', 'C', 'Ch', 'K', 'L', 'M', 'N', 'Ó', 'O', 'P', 'S', 'T', 'Ú', 'V', 'Z', 'Ž'];
+      const container = document.getElementById('alphabet-bar');
+      container.innerHTML = letters.map(l => {
+        const label = l === 'ALL' ? 'Vše' : l;
+        const isActive = state.activeLetter === l;
+        return `<button onclick="setLetterFilter('${l}')" class="px-2 py-1 rounded-lg text-xs font-semibold transition ${
+          isActive
+            ? 'bg-indigo-600 text-white shadow-xs'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }">${label}</button>`;
+      }).join('');
+    }
+
+    function setLetterFilter(letter) {
+      state.activeLetter = letter;
+      renderAlphabetBar();
+      filterSongs();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      filterSongs();
+    }
+
+    // =========================================================================
+    // AI: VÝBĚR PÍSNÍ PODLE TÉMATU
+    // =========================================================================
+    // Pro hostování mimo Claude (např. GitHub Pages) sem vlož adresu proxy (viz ai-proxy-worker.js).
+    const AI_ENDPOINT = '';
+    const AI_HINTS = {
+      'jak davat': 'Písně o štědrosti, obětavosti, dávání z lásky, sdílení, službě druhým a odevzdání všeho Bohu.',
+      'jak prijimat': 'Písně o přijímání Božího daru, milosti, odpuštění a lásky; o otevřených rukou a důvěře, že Bůh dává zdarma a nezaslouženě.',
+      'jezis jako nejvetsi dar / jan 3:16': 'Písně o Ježíši jako největším Božím daru světu (Jan 3:16): Bůh tak miloval svět, že dal svého Syna; kříž, spasení, věčný život, víra.'
+    };
+    const aiEsc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const CHORD_RE = /^[A-H][#b]?(m|maj|min|dim|aug|sus|add|M)?\d*(sus\d?)?(\/[A-H][#b]?)?$/;
+    function lyricsOnly(c) {
+      return c.split('\n').filter(l => {
+        const t = l.trim().split(/\s+/).filter(Boolean);
+        if (t.length && t.every(x => CHORD_RE.test(x) || /^(x\d+|\||-|\(|\))$/.test(x))) return false;
+        return !/^\[.*\]$/.test(l.trim());
+      }).join(' / ').replace(/(\s*\/\s*){2,}/g, ' / ');
+    }
+    let aiAsk = null;
+    (async () => {
+      try { const s = await window.claude?.use('sample'); if (s) aiAsk = p => s.json(p); } catch (e) {}
+      if (!aiAsk && AI_ENDPOINT) {
+        aiAsk = async p => {
+          const r = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: p }) });
+          if (!r.ok) throw new Error('chyba ' + r.status);
+          const d = await r.json();
+          return JSON.parse((d.text || '').replace(/```json|```/g, '').trim());
+        };
+      }
+      if (!aiAsk) document.getElementById('ai-status').textContent = 'AI zatím není připojená (chybí AI_ENDPOINT).';
+    })();
+    async function aiTheme(theme) {
+      const inp = document.getElementById('ai-input'), st = document.getElementById('ai-status');
+      const q = (theme || inp.value).trim();
+      if (!q) { st.textContent = 'Napiš téma.'; return; }
+      inp.value = q;
+      if (!aiAsk) { st.textContent = 'AI zatím není připojená (chybí AI_ENDPOINT).'; return; }
+      const hint = AI_HINTS[normalizeText(q).replace(/\s+/g, ' ')] || '';
+      const btn = document.getElementById('ai-go'); btn.disabled = true;
+      st.textContent = 'AI prochází zpěvník…';
+      const B = 30, batches = [];
+      for (let i = 0; i < SONGS_DB.length; i += B) batches.push(SONGS_DB.slice(i, i + B));
+      const ask = b => aiAsk('Jsi pomocník pro přípravu křesťanských shromáždění. Z očíslovaných písní vyber ty, které nejlépe odpovídají tématu. Posuzuj význam textu, ne jen shodu slov.\nTéma: "' + q + '"\n' + (hint ? 'Jak téma chápat: ' + hint + '\n' : '') + 'Vrať POUZE JSON pole objektů {"id":číslo,"score":1-10,"reason":"jedna krátká věta česky, proč píseň k tématu sedí"}, seřazené od nejlepší, nejvýše 12 položek. Vynech písně, které se k tématu nehodí (score pod 5). Žádný další text.\n\nPísně:\n' + b.map(s => '[' + s.id + '] ' + s.title + ' (' + s.category + ') | ' + lyricsOnly(s.content).slice(0, 1500)).join('\n'));
+      try {
+        const parts = await Promise.all(batches.map(ask));
+        const out = [], reason = {};
+        parts.forEach(p => (Array.isArray(p) ? p : []).forEach(x => {
+          const s = SONGS_DB.find(z => z.id === Number(x && x.id));
+          if (s && Number(x.score) >= 5 && !reason[s.id]) { out.push({ s, score: Number(x.score) }); reason[s.id] = aiEsc(String(x.reason || '')) + ' (' + Number(x.score) + '/10)'; }
+        }));
+        out.sort((a, b) => b.score - a.score);
+        state.ai = out.slice(0, 15).map(o => o.s); state.aiReason = reason;
+        st.textContent = state.ai.length ? 'AI vybrala ' + state.ai.length + ' písní k tématu „' + q + '“.' : 'AI nenašla vhodnou píseň. Zkus jiné téma.';
+        document.getElementById('ai-clear').classList.remove('hidden');
+        filterSongs();
+      } catch (e) {
+        st.textContent = (e && e.code === 'not_granted') ? 'AI nebyla povolena.' : 'AI se nepodařilo zavolat: ' + ((e && e.message) || 'chyba');
+      } finally { btn.disabled = false; }
+    }
+    function aiClear() {
+      state.ai = null; state.aiReason = null;
+      document.getElementById('ai-clear').classList.add('hidden');
+      document.getElementById('ai-status').textContent = '';
+      filterSongs();
+    }
+
+    function filterSongs() {
+      if (state.ai && !document.getElementById('search-input').value.trim()) { renderSongList(state.ai); return; }
+      const query = document.getElementById('search-input').value.trim();
+      const normQuery = normalizeText(query);
+      const category = document.getElementById('category-filter').value;
+      const keyFilter = document.getElementById('key-filter').value;
+
+      document.getElementById('clear-search-btn').classList.toggle('hidden', query.length === 0);
+
+      // Seřazení podle české abecedy
+      const sorted = [...SONGS_DB].sort((a, b) => a.title.localeCompare(b.title, 'cs'));
+
+      const filtered = sorted.filter(song => {
+        // Filtr kategorie
+        if (category !== 'all' && song.category !== category) return false;
+
+        // Filtr tóniny
+        if (keyFilter !== 'all') {
+          if (keyFilter === 'bez' && song.key !== 'bez') return false;
+          if (keyFilter !== 'bez' && !song.key.startsWith(keyFilter)) return false;
+        }
+
+        // Abecední filtr
+        if (state.activeLetter !== 'ALL') {
+          const titleUpper = song.title.toUpperCase();
+          if (state.activeLetter === 'Ch') {
+            if (!titleUpper.startsWith('CH')) return false;
+          } else {
+            if (state.activeLetter === 'C' && titleUpper.startsWith('CH')) return false;
+            if (!titleUpper.startsWith(state.activeLetter)) return false;
+          }
+        }
+
+        // Fulltextové vyhledávání (číslo, název, podnázev, obsah)
+        if (normQuery) {
+          const matchNumber = String(song.id) === query;
+          const matchTitle = normalizeText(song.title).includes(normQuery);
+          const matchSub = normalizeText(song.subtitle).includes(normQuery);
+          const matchContent = normalizeText(song.content).includes(normQuery);
+          return matchNumber || matchTitle || matchSub || matchContent;
+        }
+
+        return true;
+      });
+
+      renderSongList(filtered);
+    }
+
+    function renderSongList(songs) {
+      const listEl = document.getElementById('song-list');
+      const countLabel = document.getElementById('song-count-label');
+      countLabel.textContent = `Zobrazeno ${songs.length} z ${SONGS_DB.length} písní`;
+
+      if (songs.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            Nebyly nalezeny žádné písně odpovídající filtru.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = songs.map(song => {
+        const isSelected = song.id === state.selectedSongId;
+        const inSetlist = state.setlist.includes(song.id);
+        const keyBadge = song.key === 'bez'
+          ? `<span class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">Text</span>`
+          : `<span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">${song.key}</span>`;
+
+        return `
+          <div onclick="selectSongById(${song.id})" class="p-3.5 cursor-pointer transition flex items-center justify-between gap-3 ${
+            isSelected
+              ? 'bg-indigo-50/90 dark:bg-indigo-950/50 border-l-4 border-indigo-600'
+              : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+          }">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-slate-400 w-5 flex-shrink-0">${song.id}.</span>
+                <h4 class="font-semibold text-sm truncate text-slate-900 dark:text-slate-100">${song.title}</h4>
+              </div>
+              ${state.aiReason && state.aiReason[song.id] ? `<p class="text-xs text-indigo-600 dark:text-indigo-300 pl-7 mt-1 whitespace-normal">${state.aiReason[song.id]}</p>` : ''}
+              ${song.subtitle ? `<p class="text-xs text-slate-500 dark:text-slate-400 truncate pl-7 mt-0.5">${song.subtitle}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              ${inSetlist ? `<span title="V setlistu" class="w-2 h-2 rounded-full bg-emerald-500"></span>` : ''}
+              ${keyBadge}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. VÝBĚR A VYKRESLENÍ PÍSNĚ + TRANSPOZICE AKORDŮ
+    // =========================================================================
+    function selectSongById(id) {
+      const song = SONGS_DB.find(s => s.id === id);
+      if (!song) return;
+
+      stopAutoScroll();
+      state.selectedSongId = id;
+      state.transposeSteps = 0;
+
+      // Na mobilních zařízeních skryjeme seznam a zobrazíme detail
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar-panel').classList.add('hidden');
+      }
+
+      document.getElementById('empty-state').classList.add('hidden');
+      document.getElementById('song-viewer').classList.remove('hidden');
+
+      // Aktualizace hlavičky detailu
+      document.getElementById('detail-number').textContent = `#${song.id}`;
+      document.getElementById('detail-category').textContent = song.category;
+      document.getElementById('detail-title').textContent = song.title;
+      document.getElementById('detail-subtitle').textContent = song.subtitle || '';
+      document.getElementById('detail-subtitle').classList.toggle('hidden', !song.subtitle);
+
+      const capoEl = document.getElementById('detail-capo');
+      if (song.capo) {
+        capoEl.textContent = song.capo;
+        capoEl.classList.remove('hidden');
+      } else {
+        capoEl.classList.add('hidden');
+      }
+
+      // Skrytí ovládání transpozice pro písně bez akordů
+      const hasChords = song.key !== 'bez';
+      document.getElementById('transpose-controls').classList.toggle('hidden', !hasChords);
+      document.getElementById('notation-btn').classList.toggle('hidden', !hasChords);
+      document.getElementById('toggle-chords-btn').classList.toggle('hidden', !hasChords);
+
+      renderSongContent();
+      filterSongs(); // zvýrazní aktivní položku v seznamu
+      updateSetlistUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToListMobile() {
+      stopAutoScroll();
+      document.getElementById('sidebar-panel').classList.remove('hidden');
+      document.getElementById('song-viewer').classList.add('hidden');
+      document.getElementById('empty-state').classList.remove('hidden');
+      state.selectedSongId = null;
+    }
+
+    function resetToHome() {
+      stopAutoScroll();
+      if (state.isProjectionMode) toggleProjectionMode();
+      document.getElementById('sidebar-panel').classList.remove('hidden');
+      document.getElementById('song-viewer').classList.add('hidden');
+      document.getElementById('empty-state').classList.remove('hidden');
+      state.selectedSongId = null;
+      filterSongs();
+    }
+
+    // Hudební transpozice
+    const CHROMATIC_SCALE = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'H'];
+    const NOTE_TO_INDEX = {
+      'C': 0, 'B#': 0,
+      'C#': 1, 'Db': 1,
+      'D': 2,
+      'D#': 3, 'Eb': 3,
+      'E': 4, 'Fb': 4,
+      'F': 5, 'E#': 5,
+      'F#': 6, 'Gb': 6,
+      'G': 7,
+      'G#': 8, 'Ab': 8,
+      'A': 9,
+      'A#': 10, 'Bb': 10, 'B': 10, // V českém zápisu je B = Bb (10)
+      'H': 11, 'Cb': 11
+    };
+
+    function transposeRoot(note, steps, useCzech) {
+      if (!(note in NOTE_TO_INDEX)) return note;
+      let idx = (NOTE_TO_INDEX[note] + steps) % 12;
+      if (idx < 0) idx += 12;
+      let result = CHROMATIC_SCALE[idx];
+      if (!useCzech) {
+        if (result === 'H') result = 'B';
+      } else {
+        if (result === 'Bb') result = 'B';
+      }
+      return result;
+    }
+
+    function transposeChordToken(token, steps, useCzech) {
+      // Rozpozná kořen akordu, příponu (m, mi, 7, sus4, add9...) a případný bas po lomítku (/G#)
+      return token.replace(/\b([A-H][#b]?)([^\/\s\)\]]*)(?:\/([A-H][#b]?))?/g, (match, root, suffix, bass) => {
+        const newRoot = transposeRoot(root, steps, useCzech);
+        const newBass = bass ? '/' + transposeRoot(bass, steps, useCzech) : '';
+        return newRoot + suffix + newBass;
+      });
+    }
+
+    // Detekce, zda je řádek tvořen převážně akordy
+    function isChordLine(line) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('[')) return false;
+      // Odstraníme běžné oddělovače taktů a opakování
+      const cleaned = trimmed.replace(/[|\(\)\/\-\–\…\.0-9xX:]/g, ' ').trim();
+      if (!cleaned) return false;
+      const tokens = cleaned.split(/\s+/);
+      const chordRegex = /^[A-H][#b]?(m|mi|min|maj|dim|aug|sus|add|s)?[0-9]*(\/[A-H][#b]?)?$/;
+      let chordCount = 0;
+      for (const t of tokens) {
+        if (chordRegex.test(t)) chordCount++;
+      }
+      return chordCount > 0 && (chordCount / tokens.length) >= 0.6;
+    }
+
+    function renderSongContent() {
+      const song = SONGS_DB.find(s => s.id === state.selectedSongId);
+      if (!song) return;
+
+      // Aktualizace zobrazení tóniny v liště
+      if (song.key !== 'bez') {
+        const currentKey = transposeChordToken(song.key, state.transposeSteps, state.useCzechNotation);
+        document.getElementById('current-key-display').textContent = currentKey;
+        const stepsText = state.transposeSteps > 0 ? `+${state.transposeSteps}` : `${state.transposeSteps}`;
+        document.getElementById('transpose-steps').textContent = stepsText;
+        document.getElementById('reset-transpose-btn').classList.toggle('hidden', state.transposeSteps === 0);
+      }
+
+      const lines = song.content.split('\n');
+      const htmlLines = lines.map(line => {
+        const trimmed = line.trim();
+
+        // Sekce písně [Verse 1:], [Chorus:], [Bridge:] atd.
+        if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+          const sectionTitle = trimmed.slice(1, -1);
+          return `<div class="mt-6 mb-2 first:mt-0">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">
+                      ${escapeHtml(sectionTitle)}
+                    </span>
+                  </div>`;
+        }
+
+        // Prázdný řádek
+        if (trimmed === '') {
+          return `<div class="h-3"></div>`;
+        }
+
+        // Řádek s akordy
+        if (song.key !== 'bez' && isChordLine(line)) {
+          if (!state.showChords) return ''; // Skryto v režimu čistého textu
+          const transposedLine = transposeChordToken(line, state.transposeSteps, state.useCzechNotation);
+          return `<div class="font-mono font-bold text-indigo-600 dark:text-indigo-400 whitespace-pre overflow-x-auto leading-snug select-none">${escapeHtml(transposedLine)}</div>`;
+        }
+
+        // Řádek s textem písně
+        return `<div class="whitespace-pre-wrap text-slate-800 dark:text-slate-100 font-medium leading-snug mb-1">${escapeHtml(line)}</div>`;
+      });
+
+      document.getElementById('song-content-area').innerHTML = htmlLines.join('');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // =========================================================================
+    // 6. OVLÁDACÍ PRVKY DETAILU (Transpozice, Značení, Akordy, Písmo, Promítání)
+    // =========================================================================
+    function transpose(delta) {
+      state.transposeSteps += delta;
+      if (state.transposeSteps > 11) state.transposeSteps -= 12;
+      if (state.transposeSteps < -11) state.transposeSteps += 12;
+      renderSongContent();
+    }
+
+    function resetTranspose() {
+      state.transposeSteps = 0;
+      renderSongContent();
+    }
+
+    function toggleNotation() {
+      state.useCzechNotation = !state.useCzechNotation;
+      document.getElementById('notation-label').textContent = state.useCzechNotation ? 'CZ (H/B)' : 'INT (B/Bb)';
+      renderSongContent();
+    }
+
+    function toggleChordsVisibility() {
+      state.showChords = !state.showChords;
+      const label = document.getElementById('chords-state-label');
+      label.textContent = state.showChords ? 'Zobrazeny' : 'Skryty (Text)';
+      label.className = state.showChords
+        ? 'text-emerald-600 dark:text-emerald-400'
+        : 'text-amber-600 dark:text-amber-400';
+      renderSongContent();
+    }
+
+    function changeFontSize(delta) {
+      state.fontSize = Math.min(34, Math.max(12, state.fontSize + delta));
+      document.getElementById('song-content-area').style.fontSize = `${state.fontSize}px`;
+      document.getElementById('font-size-label').textContent = `${state.fontSize}px`;
+    }
+
+    function toggleProjectionMode() {
+      state.isProjectionMode = !state.isProjectionMode;
+      document.body.classList.toggle('projection-mode', state.isProjectionMode);
+      document.getElementById('projection-exit-bar').classList.toggle('hidden', !state.isProjectionMode);
+
+      if (state.isProjectionMode) {
+        // Automaticky zvětší písmo pro čitelnost z dálky
+        if (state.fontSize < 24) {
+          state.fontSize = 24;
+          document.getElementById('song-content-area').style.fontSize = '24px';
+        }
+      } else {
+        state.fontSize = 16;
+        document.getElementById('song-content-area').style.fontSize = '16px';
+        document.getElementById('font-size-label').textContent = '16px';
+      }
+    }
+
+    // =========================================================================
+    // 7. AUTOSCROLL
+    // =========================================================================
+    function toggleAutoScroll() {
+      if (state.isAutoScrolling) {
+        stopAutoScroll();
+      } else {
+        startAutoScroll();
+      }
+    }
+
+    function startAutoScroll() {
+      state.isAutoScrolling = true;
+      const btn = document.getElementById('autoscroll-btn');
+      btn.classList.add('bg-indigo-600', 'text-white');
+      document.getElementById('autoscroll-label').textContent = 'Zastavit';
+
+      state.scrollInterval = setInterval(() => {
+        const speed = parseInt(document.getElementById('scroll-speed').value, 10) || 2;
+        window.scrollBy(0, speed * 0.6);
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
+          stopAutoScroll();
+        }
+      }, 30);
+    }
+
+    function stopAutoScroll() {
+      state.isAutoScrolling = false;
+      clearInterval(state.scrollInterval);
+      const btn = document.getElementById('autoscroll-btn');
+      if (btn) {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        document.getElementById('autoscroll-label').textContent = 'Rolování';
+      }
+    }
+
+    // =========================================================================
+    // 8. SETLIST (LOCALSTORAGE)
+    // =========================================================================
+    function saveSetlist() {
+      localStorage.setItem('kurim_zpevnik_setlist', JSON.stringify(state.setlist));
+      updateSetlistUI();
+      filterSongs();
+    }
+
+    function toggleCurrentSongInSetlist() {
+      if (!state.selectedSongId) return;
+      const idx = state.setlist.indexOf(state.selectedSongId);
+      if (idx === -1) {
+        state.setlist.push(state.selectedSongId);
+        showToast('Píseň přidána do setlistu');
+      } else {
+        state.setlist.splice(idx, 1);
+        showToast('Píseň odebrána ze setlistu');
+      }
+      saveSetlist();
+    }
+
+    function moveSetlistItem(index, direction) {
+      const newIndex = index + direction;
+      if (newIndex < 0 || newIndex >= state.setlist.length) return;
+      const temp = state.setlist[index];
+      state.setlist[index] = state.setlist[newIndex];
+      state.setlist[newIndex] = temp;
+      saveSetlist();
+    }
+
+    function removeSetlistItem(index) {
+      state.setlist.splice(index, 1);
+      saveSetlist();
+    }
+
+    function clearSetlist() {
+      state.setlist = [];
+      saveSetlist();
+      showToast('Setlist byl vymazán');
+    }
+
+    function toggleSetlistDrawer() {
+      const drawer = document.getElementById('setlist-drawer');
+      const backdrop = document.getElementById('setlist-backdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function startSetlistPresentation() {
+      if (state.setlist.length === 0) return;
+      toggleSetlistDrawer();
+      selectSongById(state.setlist[0]);
+    }
+
+    function navigateSetlist(delta) {
+      if (!state.selectedSongId) return;
+      const currentIdx = state.setlist.indexOf(state.selectedSongId);
+      if (currentIdx === -1) return;
+      const nextIdx = currentIdx + delta;
+      if (nextIdx >= 0 && nextIdx < state.setlist.length) {
+        selectSongById(state.setlist[nextIdx]);
+      }
+    }
+
+    function updateSetlistUI() {
+      document.getElementById('setlist-badge').textContent = state.setlist.length;
+      document.getElementById('start-setlist-btn').disabled = state.setlist.length === 0;
+
+      // Tlačítko v detailu písně
+      const toggleBtn = document.getElementById('toggle-setlist-btn');
+      const toggleText = document.getElementById('toggle-setlist-text');
+      const isCurrentInSetlist = state.selectedSongId && state.setlist.includes(state.selectedSongId);
+
+      if (isCurrentInSetlist) {
+        toggleBtn.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 transition';
+        toggleText.textContent = 'V setlistu ✓';
+      } else {
+        toggleBtn.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition';
+        toggleText.textContent = 'Do setlistu';
+      }
+
+      // Spodní navigace mezi písněmi v setlistu
+      const bottomNav = document.getElementById('setlist-bottom-nav');
+      if (isCurrentInSetlist && state.setlist.length > 1) {
+        const pos = state.setlist.indexOf(state.selectedSongId);
+        bottomNav.classList.remove('hidden');
+        document.getElementById('setlist-position-indicator').textContent = `Setlist: píseň ${pos + 1} z ${state.setlist.length}`;
+        document.getElementById('prev-setlist-btn').disabled = pos === 0;
+        document.getElementById('next-setlist-btn').disabled = pos === state.setlist.length - 1;
+      } else {
+        bottomNav.classList.add('hidden');
+      }
+
+      // Vykreslení seznamu v šuplíku (Drawer)
+      const listContainer = document.getElementById('setlist-items');
+      if (state.setlist.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-12 px-4 text-sm text-slate-500 dark:text-slate-400">
+            Zatím nemáte v setlistu žádné písně.<br/>Otevřete libovolnou píseň a klikněte na <strong>„Do setlistu“</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = state.setlist.map((songId, index) => {
+        const song = SONGS_DB.find(s => s.id === songId);
+        if (!song) return '';
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div onclick="selectSongById(${song.id}); toggleSetlistDrawer();" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">${index + 1}</span>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold truncate">${song.title}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tónina: ${song.key === 'bez' ? 'bez akordů' : song.key}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="moveSetlistItem(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-30" title="Posunout nahoru">↑</button>
+              <button onclick="moveSetlistItem(${index}, 1)" ${index === state.setlist.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-30" title="Posunout dolů">↓</button>
+              <button onclick="removeSetlistItem(${index})" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-950" title="Odebrat">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. KOPÍROVÁNÍ TEXTU A TOAST NOTIFIKACE
+    // =========================================================================
+    function copySongText() {
+      const song = SONGS_DB.find(s => s.id === state.selectedSongId);
+      if (!song) return;
+
+      const textToCopy = `${song.title}\n\n${song.content}`;
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      showToast('Text písně zkopírován do schránky');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // Spuštění po načtení stránky
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

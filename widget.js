@@ -77,7 +77,7 @@
       h += '<div class="lbl" style="margin-bottom:4px">Písně</div>';
       h += songs.map(function (s) {
         var key = s.key ? s.key + (s.capo ? " · " + s.capo : "") : "";
-        return "<details><summary><span>" + esc(s.title) + (s.sub ? "<small>" + esc(s.sub) + "</small>" : "") +
+        return "<details><summary><span><a href=\"" + esc(base) + "zpevnik.html#" + encodeURIComponent(s.id) + "\" onclick=\"event.stopPropagation()\" style=\"text-decoration:none;border-bottom:1px solid #42334f\">" + esc(s.title) + "</a>" + (s.sub ? "<small>" + esc(s.sub) + "</small>" : "") +
           '</span><span class="k">' + esc(key) + '</span></summary><div class="lyr">' + lyrics(s) + "</div></details>";
       }).join("");
     } else {
