@@ -1,9 +1,12 @@
-// Rozpis chval na mládeži – Křesťané Kuřim
-// Přepisuje se exportem z admin režimu na stránce /rozpis/.
 window.ROZPIS_DATA = {
-  "2026-11-27": {"leader":"Grace Kolaříková","songs":[11],"note":""},
-  "2026-12-04": {"leader":"Sasha Iliushchenko","songs":[15,30,18],"note":""},
-  "2026-12-11": {"leader":"Grace Kolaříková","songs":[],"note":""},
-  "2026-12-18": {"leader":"Sasha Iliushchenko","songs":[],"note":""},
-  "2026-12-25": {"leader":"Grace Kolaříková","songs":[],"note":""}
+  "2026-12-04": {
+    "leader": "Sasha Iliushchenko",
+    "songs": [1, 2, 3],
+    "note": "Zkouška v 17:30, začátek mládeže v 18:30."
+  },
+  "2026-12-11": {
+    "leader": "Grace Kolařikova",
+    "songs": [4, 5, 6],
+    "note": ""
+  }
 };

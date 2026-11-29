@@ -1,10 +1,12 @@
 # Rozpis chval a zpěvník – Křesťané Kuřim (mládež)
 
-## Struktura souborů v repozitáři (`rozpis-chval`)
-- `index.html` – rozpis pátků, vedoucí chval, správa setlistů/písní a admin režim s ukládáním přes GitHub API.
-- `zpevnik.html` – plnohodnotný zpěvník (vyhledávání, filtry, transpozice, české/mezinárodní značení akordů, režim promítání, autoscroll, setlist a výběr podle tématu).
-- `rozpis-data.js` – sdílená data rozpisu (`window.ROZPIS_DATA`).
-- `zpevnik-data.js` – sdílená databáze písní (`window.ZPEVNIK_DATA`).
-- `widget.js` – vložitelný widget „Tento týden“ pro hlavní web.
-- `ai-proxy-worker.js` – volitelný Cloudflare Worker proxy pro AI vyhledávání podle tématu (drží API klíč mimo prohlížeč).
+Kompletní opravená sada souborů pro rozpis pátků, zpěvník s akordy/transpozicí, stránku se samotnými slovy a vložitelný widget „Tento týden“.
 
+## Soubory v balíčku
+- `index.html` – rozpis pátků, přihlášení správce (`ADMIN_PASS_SHA256`), správa termínů a zpěvníku, ukládání na GitHub
+- `rozpis-data.js` – data rozpisu (`window.ROZPIS_DATA`)
+- `zpevnik.html` – plnohodnotný zpěvník (transpozice, CZ/INT značení, setlist, promítání, AI hledání podle tématu)
+- `zpevnik-data.js` – databáze písní (`window.ZPEVNIK_DATA`)
+- `slova.html` – zobrazení samotného textu písní bez akordů
+- `widget.js` – vložitelný widget pro hlavní web (`<div id="chvaly-tyden"></div>` + `<script src="rozpis/widget.js"></script>`)
+- `ai-proxy-worker.js` – Cloudflare Worker proxy pro AI vyhledávání podle tématu

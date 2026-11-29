@@ -1,653 +1,864 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rozpis chval | Křesťané Kuřim – mládež</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#1b1424; --surface:#271c33; --surface2:#31243f; --line:#42334f;
-    --text:#f6eee6; --muted:#b5a6bd; --accent:#ffb061; --accent2:#ff7a59; --ok:#7fd6a0;
-    --radius:14px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Figtree,system-ui,sans-serif;
-    background-image:radial-gradient(900px 420px at 85% -10%,rgba(255,122,89,.22),transparent 70%),
-                     radial-gradient(700px 360px at 0% 0%,rgba(255,176,97,.10),transparent 70%);
-    background-repeat:no-repeat;min-height:100vh}
-  a{color:inherit}
-  button{font:inherit;color:inherit;cursor:pointer}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
-  header.top{padding:22px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .back{font-size:14px;color:var(--muted);text-decoration:none}
-  .back:hover{color:var(--text)}
-  h1{font:800 clamp(34px,7vw,52px)/1.02 "Bricolage Grotesque",sans-serif;margin:18px 0 6px;letter-spacing:-.02em}
-  .lead{color:var(--muted);margin:0 0 24px;max-width:48ch}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rozpis chval | Křesťané Kuřim – Mládež</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #17121f;
+      --surface: #231b30;
+      --surface2: #2d233d;
+      --line: #3c2f52;
+      --text: #f7f1ea;
+      --muted: #b8a8c4;
+      --accent: #ffb061;
+      --accent-ink: #241509;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.55 Figtree, system-ui, -apple-system, sans-serif;
+      background-image:
+        radial-gradient(850px 420px at 88% -8%, rgba(255, 176, 97, 0.16), transparent 70%),
+        radial-gradient(700px 380px at 5% 0%, rgba(139, 92, 246, 0.14), transparent 70%);
+      background-repeat: no-repeat;
+    }
+    a { color: var(--accent); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .monthbar{display:flex;align-items:center;justify-content:space-between;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--radius);padding:6px;margin-bottom:18px}
-  .monthbar button{background:none;border:0;border-radius:10px;width:44px;height:44px;font-size:20px;color:var(--muted)}
-  .monthbar button:hover{background:var(--surface2);color:var(--text)}
-  .monthbar .label{font:700 18px "Bricolage Grotesque",sans-serif}
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px 18px 72px; }
+    header.top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; }
+    .badge {
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255,176,97,0.16); border: 1px solid rgba(255,176,97,0.35); color: var(--accent);
+    }
+    nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600;
+      padding: 7px 12px; border-radius: 10px; border: 1px solid transparent; transition: .15s;
+    }
+    nav a:hover { color: var(--text); background: var(--surface); border-color: var(--line); }
 
-  .fri{display:grid;grid-template-columns:76px 1fr;gap:16px;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-  .fri.next{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-  .date{text-align:center;border-right:1px solid var(--line);padding-right:14px}
-  .date .num{font:800 38px/1 "Bricolage Grotesque",sans-serif;color:var(--accent)}
-  .date .mon{font-size:13px;color:var(--muted);margin-top:4px}
-  .badge{display:inline-block;font-size:12px;font-weight:600;color:#2a1a10;background:var(--accent);
-    border-radius:999px;padding:1px 10px;margin-bottom:8px}
-  .who{font-size:13px;color:var(--muted)}
-  .leader{font:700 22px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 12px}
-  .leader.empty{color:var(--muted);font-weight:500;font-size:17px}
-  .songs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .songs li{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
-  .songs .t{font-weight:600}
-  .songs .t a{text-decoration:none;border-bottom:1px solid var(--line)}
-  .songs .t a:hover{border-color:var(--accent)}
-  .songs .s{display:block;font-size:13px;color:var(--muted);font-weight:400}
-  .songs .k{font-size:13px;color:var(--accent);white-space:nowrap}
-  .note{margin-top:12px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
-  .none{color:var(--muted);font-size:15px}
+    h1 {
+      margin: 0 0 6px;
+      font: 800 clamp(30px, 6vw, 44px)/1.08 "Bricolage Grotesque", sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .lead { margin: 0 0 24px; color: var(--muted); }
 
-  /* admin */
-  .adminbar{position:sticky;top:0;z-index:10;background:#3a2410;border-bottom:1px solid var(--accent);display:none}
-  .adminbar.on{display:block}
-  .adminbar .in{max-width:760px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-  .adminbar p{margin:0;font-size:14px}
-  .btn{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
-  .btn:hover{border-color:var(--accent)}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#2a1a10}
-  .btn.small{padding:4px 10px;font-size:13px}
-  .btn.ghost{background:none}
-  select,input[type=text],input[type=password]{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);
-    border-radius:10px;padding:10px 12px;font:inherit}
-  .field{margin-bottom:10px}
-  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
-  .edit-songs{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
-  .edit-songs li{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
-  .edit-songs .n{flex:1;font-size:15px}
-  .edit-songs button{background:none;border:0;color:var(--muted);padding:4px 7px;border-radius:6px}
-  .edit-songs button:hover{background:var(--surface2);color:var(--text)}
+    .admin-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: rgba(255, 176, 97, 0.1); border: 1px solid rgba(255, 176, 97, 0.4);
+      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px;
+    }
+    .admin-bar.on { display: flex; }
+    .admin-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-  footer{padding:30px 0 50px;text-align:center}
-  footer button{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline}
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface2); font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: .15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #372a4c; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn.primary:hover { filter: brightness(1.05); }
+    .btn.danger { border-color: rgba(248,113,113,0.45); color: var(--danger); background: rgba(248,113,113,0.08); }
+    .btn.small { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
 
-  .modal{position:fixed;inset:0;background:rgba(10,6,16,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-  .modal.on{display:flex}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;width:100%;max-width:460px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
-  .card h3{margin:0;font:700 20px "Bricolage Grotesque",sans-serif}
-  .card .hd{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .card .bd{padding:14px 18px;overflow-y:auto}
-  .card .ft{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .pick{display:flex;align-items:center;gap:12px;padding:9px 6px;border-radius:10px;cursor:pointer}
-  .pick:hover{background:var(--surface2)}
-  .pick input{width:18px;height:18px;accent-color:var(--accent)}
-  .pick .s{display:block;font-size:12px;color:var(--muted)}
-  .pick .k{margin-left:auto;font-size:13px;color:var(--accent)}
-  .err{color:#ff8f8f;font-size:14px;margin:6px 0 0;display:none}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:#2a1a10;
-    padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
-  .toast.on{opacity:1}
-  @media (max-width:480px){
-    .fri{grid-template-columns:60px 1fr;gap:12px;padding:14px}
-    .date .num{font-size:30px}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+    .cards { display: grid; gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 18px 20px; transition: border-color .15s;
+    }
+    .card.next { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(255,176,97,0.22); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .card-date { font: 700 20px/1.2 "Bricolage Grotesque", sans-serif; }
+    .pill-next {
+      background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px;
+    }
+    .leader { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .leader strong { color: var(--text); }
+    .songs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .song-link {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      background: var(--surface2); border: 1px solid var(--line); border-radius: 12px;
+      padding: 7px 12px; font-size: 14px; font-weight: 600; transition: .15s;
+    }
+    .song-link:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .song-key { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .note { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 14px; }
+    .card-admin { display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); gap: 8px; flex-wrap: wrap; }
+    .card-admin.on { display: flex; }
+
+    footer {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 13px; color: var(--muted);
+    }
+
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(8, 5, 13, 0.72); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.on { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .modal-head h2 { margin: 0; font: 700 20px/1.2 "Bricolage Grotesque", sans-serif; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 12px; border-radius: 11px;
+      background: var(--surface2); border: 1px solid var(--line); color: var(--text);
+    }
+    .field textarea { min-height: 150px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 540px) { .grid2 { grid-template-columns: 1fr; } }
+
+    .pick-list { display: grid; gap: 6px; max-height: 240px; overflow-y: auto; margin-top: 6px; }
+    .pick {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--line);
+      cursor: pointer; font-size: 14px;
+    }
+    .pick:hover { border-color: var(--accent); }
+    .pick .s { margin-left: 8px; font-size: 12px; color: var(--muted); }
+    .pick .k { font-size: 12px; color: var(--accent); font-weight: 700; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(12px);
+      background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px;
+      padding: 10px 16px; border-radius: 12px; opacity: 0; pointer-events: none;
+      transition: .2s; z-index: 90;
+    }
+    .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./">
+        <span>Křesťané Kuřim • Mládež</span>
+        <span class="badge">Rozpis chval</span>
+      </a>
+      <nav>
+        <a href="https://krestane-kurim-mladez.github.io/web/">Web mládeže</a>
+        <a href="./zpevnik.html">Zpěvník</a>
+        <a href="./slova.html">Jen slova</a>
+      </nav>
+    </header>
 
-<div class="adminbar" id="adminbar">
-  <div class="in">
-    <p id="adminMsg"><strong>Admin</strong></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn primary" id="saveBtn" onclick="saveToGitHub()">Uložit změny</button>
-      <button class="btn" onclick="openSongbook()">Zpěvník</button>
-      <button class="btn" onclick="openToken()" aria-label="Nastavení ukládání">⚙</button>
-      <button class="btn ghost" onclick="logout()">Odhlásit</button>
+    <h1>Rozpis chval na pátky</h1>
+    <p class="lead">Aktuální vedení, vybrané písně s akordy i rychlý přístup k samotným textům.</p>
+
+    <div class="admin-bar" id="adminBar">
+      <div>
+        <strong>Režim správce</strong>
+        <span id="dirtyStatus" style="margin-left:10px;font-size:13px;color:var(--muted);">Vše uloženo</span>
+      </div>
+      <div class="admin-actions">
+        <button class="btn small primary" type="button" onclick="openDateModal(null)">+ Nový termín</button>
+        <button class="btn small" type="button" onclick="openSongbook()">Správa zpěvníku</button>
+        <button class="btn small" type="button" onclick="openImportModal()">Import písní</button>
+        <button class="btn small primary" type="button" onclick="saveToGitHub()">Uložit změny (GitHub)</button>
+        <button class="btn small danger" type="button" onclick="logoutAdmin()">Odhlásit</button>
+      </div>
     </div>
-  </div>
-</div>
 
-<div class="wrap">
-  <header class="top">
-    <a class="back" href="https://krestane-kurim-mladez.github.io/web/">← Zpět na web</a>
-    <a class="back" href="./zpevnik.html">Zpěvník →</a>
-  </header>
+    <div class="cards" id="rozpisCards"></div>
 
-  <h1>Chvály na mládeži</h1>
-  <p class="lead">Kdo povede chvály a jaké písně nás tento týden čekají.</p>
-
-  <div class="monthbar">
-    <button onclick="changeMonth(-1)" aria-label="Předchozí měsíc">‹</button>
-    <div class="label" id="monthLabel"></div>
-    <button onclick="changeMonth(1)" aria-label="Další měsíc">›</button>
+    <footer>
+      <span>Křesťané Kuřim – mládež</span>
+      <div>
+        <button class="btn small" type="button" id="adminToggleBtn" onclick="handleAdminClick()">Admin</button>
+      </div>
+    </footer>
   </div>
 
-  <main id="list"></main>
-
-  <footer><button onclick="openLogin()" id="adminLink">Admin</button></footer>
-</div>
-
-<!-- Přihlášení -->
-<div class="modal" id="loginModal">
-  <div class="card">
-    <div class="hd"><h3>Admin</h3><button class="btn small ghost" onclick="closeModal('loginModal')">Zavřít</button></div>
-    <div class="bd">
-      <div class="field"><label for="pin">Heslo</label>
-        <input type="password" id="pin" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitLogin()"></div>
-      <p class="err" id="pinErr">Heslo nesouhlasí.</p>
-    </div>
-    <div class="ft"><span></span><button class="btn primary" onclick="submitLogin()">Odemknout</button></div>
-  </div>
-</div>
-
-<!-- Výběr písní -->
-<div class="modal" id="pickModal">
-  <div class="card">
-    <div class="hd"><h3 id="pickTitle">Vybrat písně</h3><button class="btn small ghost" onclick="closePicker()">Hotovo</button></div>
-    <div class="bd">
-      <div class="field"><input type="text" id="pickSearch" placeholder="Hledat podle názvu…" oninput="renderPicker()"></div>
-      <div id="pickList"></div>
-    </div>
-    <div class="ft"><span id="pickCount" class="who"></span><button class="btn primary" onclick="closePicker()">Hotovo</button></div>
-  </div>
-</div>
-
-<!-- Export -->
-<div class="modal" id="exportModal">
-  <div class="card">
-    <div class="hd"><h3>Ruční uložení</h3><button class="btn small ghost" onclick="closeModal('exportModal')">Zavřít</button></div>
-    <div class="bd">
-      <p style="margin-top:0">Záloha, kdyby automatické ukládání nešlo:</p>
-      <ol style="padding-left:20px;margin:0 0 12px">
-        <li>Klikni na <strong>Zkopírovat kód</strong>.</li>
-        <li>Otevři soubor na GitHubu, smaž jeho obsah a vlož zkopírovaný kód.</li>
-        <li>Klikni na <strong>Commit changes</strong>. Za minutu se rozpis změní všem.</li>
-      </ol>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn primary" onclick="copyCode()">Zkopírovat kód</button>
-        <a class="btn" style="text-decoration:none" id="ghLink" target="_blank" rel="noopener">Otevřít soubor na GitHubu</a>
-        <button class="btn" onclick="downloadFile()">Stáhnout soubor</button>
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h2>Přihlášení správce</h2>
+        <button class="btn small" type="button" onclick="closeModal('loginModal')">✕</button>
+      </div>
+      <div class="field">
+        <label for="adminPass">Heslo</label>
+        <input type="password" id="adminPass" onkeydown="if(event.key==='Enter')submitLogin()" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn" type="button" onclick="closeModal('loginModal')">Zrušit</button>
+        <button class="btn primary" type="button" onclick="submitLogin()">Přihlásit</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- Token pro automatické ukládání -->
-<div class="modal" id="tokenModal">
-  <div class="card">
-    <div class="hd"><h3>Automatické ukládání</h3><button class="btn small ghost" onclick="closeModal('tokenModal')">Zavřít</button></div>
-    <div class="bd">
-      <p style="margin-top:0">Vlož GitHub token a tlačítko <strong>Uložit změny</strong> zapíše rozpis rovnou do repozitáře. Token se vytvoří jednou a zůstane jen v tomto zařízení.</p>
-      <ol style="padding-left:20px;margin:0 0 12px;font-size:14px">
-        <li>Otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--accent)">vytvoření tokenu</a> (Fine-grained).</li>
-        <li>Repository access: <strong>Only select repositories</strong> → <strong>rozpis-chval</strong>.</li>
-        <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong>.</li>
-        <li>Generate token, zkopíruj ho a vlož sem.</li>
-      </ol>
-      <div class="field"><label for="tokenInput">Token</label>
-        <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn primary" onclick="saveToken()">Uložit token</button>
-        <button class="btn" onclick="forgetToken()">Odebrat token</button>
-        <button class="btn ghost" onclick="closeModal('tokenModal');openExport()">Ruční export</button>
+  <!-- GitHub Config Modal -->
+  <div class="modal" id="ghModal">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h2>Nastavení GitHub ukládání</h2>
+        <button class="btn small" type="button" onclick="closeModal('ghModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        Token se ukládá pouze lokálně v tomto prohlížeči (<code>localStorage</code>) pro zápis souborů <code>rozpis-data.js</code> a <code>zpevnik-data.js</code>.
+      </p>
+      <div class="field">
+        <label for="ghOwner">GitHub vlastník / organizace</label>
+        <input type="text" id="ghOwner" placeholder="např. krestane-kurim-mladez" />
+      </div>
+      <div class="field">
+        <label for="ghRepo">Název repozitáře</label>
+        <input type="text" id="ghRepo" placeholder="např. rozpis-chval" />
+      </div>
+      <div class="field">
+        <label for="ghBranch">Větev (branch)</label>
+        <input type="text" id="ghBranch" value="main" />
+      </div>
+      <div class="field">
+        <label for="ghToken">GitHub Personal Access Token</label>
+        <input type="password" id="ghToken" placeholder="github_pat_..." />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn" type="button" onclick="closeModal('ghModal')">Zrušit</button>
+        <button class="btn primary" type="button" onclick="saveGhConfigAndPush()">Uložit a nahrát</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- Čtečka písně -->
-<div class="modal" id="readerModal">
-  <div class="card" style="max-width:640px">
-    <div class="hd"><h3 id="rdTitle"></h3>
-      <div style="display:flex;gap:6px;align-items:center"><span id="rdKey" class="who"></span>
-        <button class="btn small" onclick="rdTr(-1)">−</button><button class="btn small" onclick="rdTr(1)">+</button>
-        <button class="btn small ghost" onclick="closeModal('readerModal')">Zavřít</button></div></div>
-    <div class="bd"><div id="rdBody"></div></div>
-  </div>
-</div>
-
-<!-- Správa zpěvníku (admin) -->
-<div class="modal" id="sbModal">
-  <div class="card">
-    <div class="hd"><h3>Zpěvník</h3><button class="btn small ghost" onclick="closeModal('sbModal')">Zavřít</button></div>
-    <div class="bd">
-      <div class="field"><input type="text" id="sbSearch" placeholder="Hledat…" oninput="renderSongbook()"></div>
-      <div id="sbList"></div>
+  <!-- Date Edit Modal -->
+  <div class="modal" id="dateModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="dateModalTitle">Termín rozpisu</h2>
+        <button class="btn small" type="button" onclick="closeModal('dateModal')">✕</button>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="dtDate">Datum (RRRR-MM-DD)</label>
+          <input type="date" id="dtDate" />
+        </div>
+        <div class="field">
+          <label for="dtLeader">Vedoucí chval</label>
+          <input type="text" id="dtLeader" placeholder="např. Sasha Iliushchenko" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="dtNote">Poznámka</label>
+        <input type="text" id="dtNote" placeholder="Zkouška, technika, spec. pokyny..." />
+      </div>
+      <div class="field">
+        <label>Vybrané písně</label>
+        <div id="dtSelectedSongs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+        <input type="text" id="dtSongSearch" placeholder="Filtrovat písně..." oninput="renderSongPicker()" />
+        <div class="pick-list" id="dtSongPicker"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn" type="button" onclick="closeModal('dateModal')">Zrušit</button>
+        <button class="btn primary" type="button" onclick="saveDateEntry()">Uložit termín</button>
+      </div>
     </div>
-    <div class="ft"><button class="btn small" onclick="editSong(0)">+ Nová píseň</button>
-      <button class="btn small" onclick="document.getElementById('importModal').classList.add('on')">Import</button></div>
   </div>
-</div>
-<div class="modal" id="editModal">
-  <div class="card">
-    <div class="hd"><h3 id="edHead">Píseň</h3><button class="btn small ghost" onclick="closeModal('editModal')">Zavřít</button></div>
-    <div class="bd">
-      <div class="field"><label>Název</label><input type="text" id="edTitle"></div>
-      <div class="field"><label>Podnadpis</label><input type="text" id="edSub"></div>
-      <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label>Tónina</label><input type="text" id="edKey"></div>
-        <div class="field" style="flex:1"><label>Capo</label><input type="text" id="edCapo" placeholder="Capo 2"></div></div>
-      <div class="field"><label>Text s akordy (akordy na samostatném řádku nad textem, části v [Verse 1:])</label>
-        <textarea id="edContent" rows="12" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.4 monospace"></textarea></div>
+
+  <!-- Songbook Modal -->
+  <div class="modal" id="sbModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Správa zpěvníku</h2>
+        <button class="btn small" type="button" onclick="closeModal('sbModal')">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="text" id="sbSearch" placeholder="Hledat píseň..." oninput="renderSongbook()" style="flex:1;padding:8px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);" />
+        <button class="btn primary small" type="button" onclick="editSong(null)">+ Nová píseň</button>
+      </div>
+      <div class="pick-list" id="sbList" style="max-height:360px;"></div>
     </div>
-    <div class="ft"><button class="btn small" id="edDel" onclick="deleteSong()">Smazat</button><button class="btn primary" onclick="applySong()">Použít</button></div>
   </div>
-</div>
-<div class="modal" id="importModal">
-  <div class="card">
-    <div class="hd"><h3>Import zpěvníku</h3><button class="btn small ghost" onclick="closeModal('importModal')">Zavřít</button></div>
-    <div class="bd">
-      <p style="margin-top:0;font-size:14px">V souboru původního zpěvníku zkopíruj pole <code>const SONGS_DB = [ … ];</code> a vlož sem. Písně se stejným číslem se přepíšou, nové se přidají.</p>
-      <textarea id="importText" rows="8" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px monospace"></textarea>
+
+  <!-- Edit Song Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="edHead">Upravit píseň</h2>
+        <button class="btn small" type="button" onclick="closeModal('editModal')">✕</button>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="edTitle">Název písně</label>
+          <input type="text" id="edTitle" />
+        </div>
+        <div class="field">
+          <label for="edSub">Podnázev / originál</label>
+          <input type="text" id="edSub" />
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="edCat">Kategorie</label>
+          <select id="edCat">
+            <option value="Chvály">Chvály</option>
+            <option value="Vánoce">Vánoce</option>
+            <option value="Velikonoce">Velikonoce</option>
+            <option value="Žalmy">Žalmy</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edKey">Tónina</label>
+          <input type="text" id="edKey" placeholder="např. G, Am nebo bez" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="edCapo">Capo / poznámka k tónině</label>
+        <input type="text" id="edCapo" placeholder="např. Capo 2" />
+      </div>
+      <div class="field">
+        <label for="edContent">Text a akordy</label>
+        <textarea id="edContent"></textarea>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
+        <button class="btn danger" type="button" id="edDel" onclick="deleteSong()">Smazat píseň</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button class="btn" type="button" onclick="closeModal('editModal')">Zrušit</button>
+          <button class="btn primary" type="button" onclick="applySong()">Uložit píseň</button>
+        </div>
+      </div>
     </div>
-    <div class="ft"><span></span><button class="btn primary" onclick="doImport()">Importovat</button></div>
   </div>
-</div>
 
-<div class="toast" id="toast"></div>
+  <!-- Import Modal -->
+  <div class="modal" id="importModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Import písní</h2>
+        <button class="btn small" type="button" onclick="closeModal('importModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        Vlož pole objektů (např. z JSON nebo <code>zpevnik-data.js</code>).
+      </p>
+      <div class="field">
+        <label for="importText">Data písní</label>
+        <textarea id="importText" placeholder='[{"id": 10, "title": "Název", "key": "G", "content": "..."}]'></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn" type="button" onclick="closeModal('importModal')">Zrušit</button>
+        <button class="btn primary" type="button" onclick="doImport()">Importovat</button>
+      </div>
+    </div>
+  </div>
 
-<script src="./rozpis-data.js"></script>
-<script src="./zpevnik-data.js"></script>
-<script>
-/* ====== NASTAVENÍ ====== */
-// SHA-256 otisk hesla (heslo samotné v kódu není). Nové heslo: https://emn178.github.io/online-tools/sha256.html
-const PASSWORD_HASH = "b650f37faa21884d1190f169667911e1605af5164cbf05d36dda6f3610d3af7b";
-// Kdo může vést chvály (nabídka v adminu)
-const LEADERS = ["Sasha Iliushchenko", "Grace Kolaříková"];
-// Odkaz na text písně ve zpěvníku. Prázdné = písně nejsou proklikávací. {id} se nahradí číslem písně.
-// Příklad: "../zpevnik.html#{id}"
-const SONG_LINK = "./zpevnik.html#{id}";
-// Kam se nahrává soubor s daty (větev případně změň na master)
-const GITHUB_REPO = "krestane-kurim-mladez/rozpis-chval";
-const GITHUB_BRANCH = "main";
-const FILE_PATH = "rozpis-data.js";
-const GITHUB_EDIT_URL = `https://github.com/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/${FILE_PATH}`;
+  <!-- Reader Modal -->
+  <div class="modal" id="readerModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="rdTitle">Název</h2>
+          <div id="rdKey" style="font-size:13px;color:var(--accent);font-weight:700;"></div>
+        </div>
+        <button class="btn small" type="button" onclick="closeModal('readerModal')">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <button class="btn small" type="button" onclick="rdTr(-1)">−1 půltón</button>
+        <button class="btn small" type="button" onclick="rdTr(1)">+1 půltón</button>
+      </div>
+      <div id="rdBody" style="line-height:1.6;"></div>
+    </div>
+  </div>
 
-/* ====== KATALOG: [id, název, podnadpis, tónina, capo] ====== */
-const SONGS = (Array.isArray(window.ZPEVNIK_DATA) ? window.ZPEVNIK_DATA : [])
-  .map(x=>({id:x.id,title:x.title||"",sub:x.sub||"",key:x.key||"",capo:x.capo||"",content:x.content||""}));
-const byId = id => SONGS.find(s=>s.id===id);
+  <div class="toast" id="toast"></div>
 
-/* ====== STAV ====== */
-const MONTHS = ["Leden","Únor","Březen","Duben","Květen","Červen","Červenec","Srpen","Září","Říjen","Listopad","Prosinec"];
-const MONTHS_GEN = ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
-const now = new Date();
-const state = {
-  y: now.getFullYear(), m: now.getMonth(), admin: false,
-  data: JSON.parse(JSON.stringify(window.ROZPIS_DATA || {})),
-  pickDate: null
-};
-const DRAFT_KEY = "rozpis_draft_v1";
+  <script src="./rozpis-data.js"></script>
+  <script src="./zpevnik-data.js"></script>
+  <script>
+    const ADMIN_PASS_SHA256 = "8beb238f9f850370f80f4ba670004705e1fc3430a5ef059398bd353d745d2d05";
+    const MONTHS_GEN = ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
 
-const pad = n => String(n).padStart(2,"0");
-const iso = (y,m,d) => `${y}-${pad(m+1)}-${pad(d)}`;
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    let ROZPIS = Object.assign({}, window.ROZPIS_DATA || {});
+    let SONGS = (Array.isArray(window.ZPEVNIK_DATA) ? window.ZPEVNIK_DATA : []).map((s, idx) => ({
+      id: Number(s.id ?? idx + 1),
+      title: s.title || "",
+      sub: s.subtitle || s.sub || "",
+      category: s.category || "Chvály",
+      key: s.key === "bez" ? "" : (s.key || ""),
+      capo: s.capo || "",
+      content: s.content || ""
+    }));
 
-function fridays(y,m){
-  const out=[]; const d=new Date(y,m,1);
-  while(d.getMonth()===m){ if(d.getDay()===5) out.push(d.getDate()); d.setDate(d.getDate()+1); }
-  return out;
-}
-function nextFridayIso(){
-  const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  while(d.getDay()!==5) d.setDate(d.getDate()+1);
-  return iso(d.getFullYear(),d.getMonth(),d.getDate());
-}
-function entry(date){
-  if(!state.data[date]) state.data[date]={leader:"",songs:[],note:""};
-  const e=state.data[date];
-  if(!Array.isArray(e.songs)) e.songs=[];
-  if(typeof e.leader!=="string") e.leader="";
-  if(typeof e.note!=="string") e.note="";
-  return e;
-}
+    let isAdmin = sessionStorage.getItem("kurim_rozpis_admin") === "1";
+    let dirtyRozpis = false;
+    let dirtySongs = false;
+    let editingDateKey = null;
+    let draftDateSongs = [];
 
-/* ====== VYKRESLENÍ ====== */
-function songLine(s){
-  const title = SONG_LINK
-    ? `<a href="${esc(SONG_LINK.replace("{id}",s.id))}">${esc(s.title)}</a>`
-    : s.content ? `<a href="#" onclick="openReader(${s.id});return false">${esc(s.title)}</a>` : esc(s.title);
-  const key = s.key ? s.key + (s.capo ? " · " + s.capo : "") : "";
-  return `<li><span class="t">${title}${s.sub?`<span class="s">${esc(s.sub)}</span>`:""}</span><span class="k">${esc(key)}</span></li>`;
-}
-
-function render(){
-  document.getElementById("monthLabel").textContent = `${MONTHS[state.m]} ${state.y}`;
-  const nextIso = nextFridayIso();
-  const html = fridays(state.y,state.m).map(day=>{
-    const date = iso(state.y,state.m,day);
-    const e = state.data[date] || {leader:"",songs:[],note:""};
-    const songs = (e.songs||[]).map(byId).filter(Boolean);
-    const isNext = date===nextIso;
-    const dateBox = `<div class="date"><div class="num">${day}</div><div class="mon">${MONTHS_GEN[state.m]}</div></div>`;
-
-    let body;
-    if(state.admin){
-      const opts = ['<option value="">– nevybráno –</option>']
-        .concat(LEADERS.map(n=>`<option ${e.leader===n?"selected":""}>${esc(n)}</option>`));
-      if(e.leader && !LEADERS.includes(e.leader)) opts.push(`<option selected>${esc(e.leader)}</option>`);
-      opts.push('<option value="__other">Jiný…</option>');
-      const list = songs.map((s,i)=>`<li>
-          <span class="n">${esc(s.title)}</span>
-          <button onclick="moveSong('${date}',${i},-1)" aria-label="Posunout nahoru">↑</button>
-          <button onclick="moveSong('${date}',${i},1)" aria-label="Posunout dolů">↓</button>
-          <button onclick="removeSong('${date}',${i})" aria-label="Odebrat">✕</button></li>`).join("");
-      body = `
-        <div class="field"><label>Vede chvály</label>
-          <select onchange="setLeader('${date}',this)">${opts.join("")}</select></div>
-        <div class="field"><label>Písně</label>
-          <ul class="edit-songs">${list}</ul>
-          <button class="btn small" onclick="openPicker('${date}')">+ Přidat písně ze zpěvníku</button></div>
-        <div class="field"><label>Poznámka (nepovinné)</label>
-          <input type="text" value="${esc(e.note)}" onchange="setNote('${date}',this.value)"></div>`;
-    } else {
-      body = `${isNext?'<span class="badge">Tento týden</span><br>':''}
-        ${e.leader
-          ? `<div class="who">Vede chvály</div><p class="leader">${esc(e.leader)}</p>`
-          : `<p class="leader empty">Zatím bez vedoucího chval</p>`}
-        ${songs.length
-          ? `<ul class="songs">${songs.map(songLine).join("")}</ul>`
-          : `<div class="none">Písně zatím nejsou vybrané.</div>`}
-        ${e.note?`<div class="note">${esc(e.note)}</div>`:""}`;
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
-    return `<section class="fri${isNext?" next":""}">${dateBox}<div>${body}</div></section>`;
-  }).join("");
-  document.getElementById("list").innerHTML = html;
-}
 
-function changeMonth(d){
-  state.m+=d;
-  if(state.m>11){state.m=0;state.y++;} else if(state.m<0){state.m=11;state.y--;}
-  render();
-}
-
-/* ====== ÚPRAVY ====== */
-function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(state.data)); }catch(e){} markDirty("r"); }
-function setLeader(date, sel){
-  if(sel.value==="__other"){
-    const name = (prompt("Jméno vedoucího chval:")||"").trim();
-    entry(date).leader = name;
-  } else entry(date).leader = sel.value;
-  saveDraft(); render();
-}
-function setNote(date,v){ entry(date).note=v.trim(); saveDraft(); }
-function removeSong(date,i){ entry(date).songs.splice(i,1); saveDraft(); render(); }
-function moveSong(date,i,d){
-  const a=entry(date).songs, j=i+d;
-  if(j<0||j>=a.length) return;
-  [a[i],a[j]]=[a[j],a[i]]; saveDraft(); render();
-}
-
-/* ====== VÝBĚR PÍSNÍ ====== */
-function openPicker(date){
-  state.pickDate=date;
-  const [y,m,d]=date.split("-").map(Number);
-  document.getElementById("pickTitle").textContent=`Písně na ${d}. ${m}.`;
-  document.getElementById("pickSearch").value="";
-  document.getElementById("pickModal").classList.add("on");
-  renderPicker();
-}
-function closePicker(){ document.getElementById("pickModal").classList.remove("on"); state.pickDate=null; render(); }
-function renderPicker(){
-  const q=document.getElementById("pickSearch").value.trim().toLowerCase();
-  const chosen=entry(state.pickDate).songs;
-  document.getElementById("pickCount").textContent=`Vybráno: ${chosen.length}`;
-  document.getElementById("pickList").innerHTML = SONGS
-    .filter(s=>!q || (s.title+" "+s.sub).toLowerCase().includes(q))
-    .sort((a,b)=>a.title.localeCompare(b.title,"cs"))
-    .map(s=>`<label class="pick"><input type="checkbox" ${chosen.includes(s.id)?"checked":""} onchange="togglePick(${s.id})">
-      <span>${esc(s.title)}${s.sub?`<span class="s">${esc(s.sub)}</span>`:""}</span><span class="k">${esc(s.key)}</span></label>`).join("")
-    || '<div class="none">Nic nenalezeno.</div>';
-}
-function togglePick(id){
-  const a=entry(state.pickDate).songs, i=a.indexOf(id);
-  if(i<0) a.push(id); else a.splice(i,1);
-  saveDraft();
-  document.getElementById("pickCount").textContent=`Vybráno: ${a.length}`;
-}
-
-/* ====== PŘIHLÁŠENÍ ====== */
-async function sha256(text){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-function openLogin(){
-  document.getElementById("pin").value="";
-  document.getElementById("pinErr").style.display="none";
-  document.getElementById("loginModal").classList.add("on");
-  setTimeout(()=>document.getElementById("pin").focus(),50);
-}
-async function submitLogin(){
-  const h = await sha256(document.getElementById("pin").value);
-  if(h!==PASSWORD_HASH){ document.getElementById("pinErr").style.display="block"; return; }
-  state.admin=true;
-  closeModal("loginModal");
-  document.getElementById("adminbar").classList.add("on");
-  document.getElementById("adminLink").style.display="none";
-  clearDirty();
-  if(getToken()){
-    if(await loadRemote()) toast("Načteno aktuální z GitHubu");
-  } else {
-    try{
-      const d=localStorage.getItem(DRAFT_KEY);
-      if(d){ state.data=JSON.parse(d); markDirty("r"); toast("Načten tvůj neuložený koncept"); }
-      else toast("Pro automatické ukládání vlož token (⚙)");
-    }catch(e){}
-  }
-  render();
-}
-function logout(){
-  state.admin=false;
-  document.getElementById("adminbar").classList.remove("on");
-  document.getElementById("adminLink").style.display="";
-  render();
-}
-function closeModal(id){ document.getElementById(id).classList.remove("on"); }
-
-/* ====== EXPORT ====== */
-function buildFile(){
-  const out={};
-  Object.keys(state.data).sort().forEach(k=>{
-    const e=state.data[k];
-    if(e && (e.leader || (e.songs&&e.songs.length) || e.note))
-      out[k]={leader:e.leader||"",songs:e.songs||[],note:e.note||""};
-  });
-  const lines=Object.keys(out).map(k=>`  ${JSON.stringify(k)}: ${JSON.stringify(out[k])}`);
-  return `// Rozpis chval na mládeži – Křesťané Kuřim\n// Přepisuje se exportem z admin režimu na stránce /rozpis/.\nwindow.ROZPIS_DATA = {\n${lines.join(",\n")}\n};\n`;
-}
-function openExport(){
-  document.getElementById("ghLink").href=GITHUB_EDIT_URL;
-  document.getElementById("exportModal").classList.add("on");
-}
-async function copyCode(){
-  try{ await navigator.clipboard.writeText(buildFile()); toast("Zkopírováno. Vlož do souboru na GitHubu."); }
-  catch(e){ toast("Kopírování se nepovedlo, použij Stáhnout soubor."); }
-}
-function downloadFile(){
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([buildFile()],{type:"application/javascript"}));
-  a.download="rozpis-data.js"; a.click(); URL.revokeObjectURL(a.href);
-}
-/* ====== AUTOMATICKÉ UKLÁDÁNÍ NA GITHUB ====== */
-const TOKEN_KEY="rozpis_gh_token_v1";
-function getToken(){ try{ return localStorage.getItem(TOKEN_KEY)||""; }catch(e){ return ""; } }
-let dirtyR=false, dirtyS=false;
-function refreshMsg(){
-  const el=document.getElementById("adminMsg");
-  if(el) el.innerHTML = (dirtyR||dirtyS) ? "<strong>Neuložené změny</strong>" : "<strong>Admin</strong> – vše je uloženo.";
-}
-function markDirty(k){ if(k==="r") dirtyR=true; else dirtyS=true; refreshMsg(); }
-function clearDirty(){ dirtyR=dirtyS=false; refreshMsg(); }
-window.addEventListener("beforeunload",e=>{ if(dirtyR||dirtyS){ e.preventDefault(); e.returnValue=""; } });
-
-function openToken(){
-  document.getElementById("tokenInput").value="";
-  document.getElementById("tokenModal").classList.add("on");
-}
-function saveToken(){
-  const v=document.getElementById("tokenInput").value.trim();
-  if(!v){ toast("Vlož token."); return; }
-  try{ localStorage.setItem(TOKEN_KEY,v); }catch(e){ toast("Token se nepodařilo uložit v tomto prohlížeči."); return; }
-  closeModal("tokenModal"); toast("Token uložen");
-  if(dirtyR||dirtyS) saveToGitHub();
-}
-function forgetToken(){
-  try{ localStorage.removeItem(TOKEN_KEY); }catch(e){}
-  closeModal("tokenModal"); toast("Token odebrán z tohoto zařízení");
-}
-
-const FILE_ROZPIS = "rozpis-data.js", FILE_SONGS = "zpevnik-data.js";
-function ghFetch(method, path, body){
-  const api=`https://api.github.com/repos/${GITHUB_REPO}/contents/${path}`;
-  const url = method==="GET" ? `${api}?ref=${GITHUB_BRANCH}&t=${Date.now()}` : api;
-  const headers = {Authorization:"Bearer "+getToken(), Accept:"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"};
-  if(body) headers["Content-Type"]="application/json";
-  return fetch(url,{method,cache:"no-store",headers,body:body?JSON.stringify(body):undefined});
-}
-function toB64(str){ let bin=""; new TextEncoder().encode(str).forEach(b=>bin+=String.fromCharCode(b)); return btoa(bin); }
-function fromB64(x){ const bin=atob(x.replace(/\n/g,"")); return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); }
-function parseFile(text,open,close){
-  const a=text.indexOf(open,text.indexOf("window.")), b=text.lastIndexOf(close);
-  return JSON.parse(text.slice(a,b+1));
-}
-function buildSongsFile(){
-  const rows=SONGS.map(x=>JSON.stringify({id:x.id,title:x.title,sub:x.sub,key:x.key,capo:x.capo,content:x.content}));
-  return `// Zpěvník – Křesťané Kuřim mládež\n// Upravuje se v admin režimu (tlačítko Zpěvník) a ukládá tlačítkem Uložit změny.\nwindow.ZPEVNIK_DATA = [\n${rows.join(",\n")}\n];\n`;
-}
-async function loadRemote(){
-  try{
-    const r=await ghFetch("GET",FILE_ROZPIS);
-    if(r.ok) state.data=parseFile(fromB64((await r.json()).content),"{","}");
-    const q=await ghFetch("GET",FILE_SONGS);
-    if(q.ok){
-      const arr=parseFile(fromB64((await q.json()).content),"[","]");
-      SONGS.length=0; arr.forEach(x=>SONGS.push({id:x.id,title:x.title||"",sub:x.sub||"",key:x.key||"",capo:x.capo||"",content:x.content||""}));
+    function formatCzDate(iso) {
+      const p = String(iso).split("-").map(Number);
+      if (p.length !== 3 || p.some(isNaN)) return iso;
+      return `${p[2]}. ${MONTHS_GEN[p[1] - 1] || p[1]} ${p[0]}`;
     }
-    return r.ok;
-  }catch(e){ return false; }
-}
-async function putFile(path,text){
-  for(let attempt=0; attempt<2; attempt++){
-    const g=await ghFetch("GET",path);
-    if(g.status===401) return "auth";
-    if(g.status===403) return "perm";
-    let sha; if(g.ok) sha=(await g.json()).sha; else if(g.status!==404) return "err"+g.status;
-    const p=await ghFetch("PUT",path,{message:"Rozpis chval / zpěvník – úprava z webu",content:toB64(text),sha,branch:GITHUB_BRANCH});
-    if(p.ok) return "ok";
-    if(p.status===409||p.status===422) continue;
-    return p.status===401?"auth":p.status===403?"perm":"err"+p.status;
-  }
-  return "conflict";
-}
-async function saveToGitHub(){
-  if(!getToken()){ openToken(); return; }
-  if(!dirtyR && !dirtyS){ toast("Není co ukládat."); return; }
-  const btn=document.getElementById("saveBtn"); btn.disabled=true; btn.textContent="Ukládám…";
-  try{
-    const jobs=[]; if(dirtyR) jobs.push([FILE_ROZPIS,buildFile(),"r"]); if(dirtyS) jobs.push([FILE_SONGS,buildSongsFile(),"s"]);
-    for(const [path,text,k] of jobs){
-      const res=await putFile(path,text);
-      if(res==="auth"){ try{localStorage.removeItem(TOKEN_KEY);}catch(e){} toast("Token není platný nebo vypršel. Vlož nový."); openToken(); return; }
-      if(res==="perm"){ toast("Token nemá právo zapisovat do repozitáře rozpis-chval (Contents: Read and write)."); return; }
-      if(res!=="ok"){ toast("Uložení se nepovedlo ("+res+"). Zkus to znovu."); return; }
-      if(k==="r"){ dirtyR=false; try{localStorage.removeItem(DRAFT_KEY);}catch(e){} } else dirtyS=false;
-      refreshMsg();
-    }
-    toast("Uloženo. Na webu bude za minutu.");
-  }catch(e){ toast("Nepodařilo se spojit s GitHubem. Zkus to znovu."); }
-  finally{ btn.disabled=false; btn.textContent="Uložit změny"; }
-}
 
-/* ====== SPRÁVA ZPĚVNÍKU ====== */
-let editId=null;
-function openSongbook(){ document.getElementById("sbSearch").value=""; document.getElementById("sbModal").classList.add("on"); renderSongbook(); }
-function renderSongbook(){
-  const q=document.getElementById("sbSearch").value.trim().toLowerCase();
-  document.getElementById("sbList").innerHTML=SONGS.filter(x=>!q||(x.title+" "+x.sub).toLowerCase().includes(q))
-    .sort((a,b)=>a.title.localeCompare(b.title,"cs"))
-    .map(x=>`<div class="pick" onclick="editSong(${x.id})"><span>${esc(x.title)}<span class="s">${x.content?"text je vložený":"bez textu"}</span></span><span class="k">${esc(x.key)}</span></div>`).join("");
-}
-function editSong(id){
-  editId=id;
-  const x=id?SONGS.find(y=>y.id===id):{title:"",sub:"",key:"",capo:"",content:""};
-  document.getElementById("edHead").textContent=id?"Upravit píseň":"Nová píseň";
-  document.getElementById("edTitle").value=x.title; document.getElementById("edSub").value=x.sub;
-  document.getElementById("edKey").value=x.key; document.getElementById("edCapo").value=x.capo;
-  document.getElementById("edContent").value=x.content;
-  document.getElementById("edDel").style.display=id?"":"none";
-  document.getElementById("editModal").classList.add("on");
-}
-function applySong(){
-  const title=document.getElementById("edTitle").value.trim();
-  if(!title){ toast("Vyplň název."); return; }
-  const v={title,sub:document.getElementById("edSub").value.trim(),key:document.getElementById("edKey").value.trim(),
-    capo:document.getElementById("edCapo").value.trim(),content:document.getElementById("edContent").value};
-  if(editId) Object.assign(SONGS.find(y=>y.id===editId),v);
-  else SONGS.push({id:Math.max(0,...SONGS.map(y=>y.id))+1,...v});
-  markDirty("s"); closeModal("editModal"); renderSongbook(); render();
-}
-function deleteSong(){
-  if(!confirm("Opravdu smazat píseň? Zmizí i z rozpisů.")) return;
-  SONGS.splice(SONGS.findIndex(y=>y.id===editId),1);
-  markDirty("s"); closeModal("editModal"); renderSongbook(); render();
-}
-function doImport(){
-  const t=document.getElementById("importText").value;
-  try{
-    const arr=new Function("return "+t.slice(t.indexOf("["),t.lastIndexOf("]")+1))();
-    arr.forEach(o=>{
-      const n={id:Number(o.id),title:o.title||"",sub:o.subtitle||o.sub||"",key:o.key==="bez"?"":(o.key||""),capo:o.capo||"",content:o.content||""};
-      const i=SONGS.findIndex(y=>y.id===n.id); if(i<0) SONGS.push(n); else SONGS[i]=n;
+    function markDirty(kind) {
+      if (kind === "r") dirtyRozpis = true;
+      if (kind === "s") dirtySongs = true;
+      const st = document.getElementById("dirtyStatus");
+      if (st) {
+        st.textContent = (dirtyRozpis || dirtySongs) ? "Neuložené změny" : "Vše uloženo";
+        st.style.color = (dirtyRozpis || dirtySongs) ? "var(--warn)" : "var(--ok)";
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("on");
+    }
+
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function handleAdminClick() {
+      if (isAdmin) {
+        logoutAdmin();
+        return;
+      }
+      document.getElementById("adminPass").value = "";
+      document.getElementById("loginModal").classList.add("on");
+      setTimeout(() => document.getElementById("adminPass").focus(), 40);
+    }
+
+    async function submitLogin() {
+      const pass = document.getElementById("adminPass").value;
+      const hash = await sha256Hex(pass);
+      if (hash === ADMIN_PASS_SHA256) {
+        isAdmin = true;
+        sessionStorage.setItem("kurim_rozpis_admin", "1");
+        closeModal("loginModal");
+        syncAdminUI();
+        render();
+        toast("Přihlášeno jako správce.");
+      } else {
+        toast("Nesprávné heslo.");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem("kurim_rozpis_admin");
+      syncAdminUI();
+      render();
+      toast("Odhlášeno.");
+    }
+
+    function syncAdminUI() {
+      document.getElementById("adminBar").classList.toggle("on", isAdmin);
+      document.getElementById("adminToggleBtn").textContent = isAdmin ? "Odhlásit admin" : "Admin";
+      document.querySelectorAll(".card-admin").forEach(el => el.classList.toggle("on", isAdmin));
+      markDirty("");
+    }
+
+    function render() {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const keys = Object.keys(ROZPIS).sort();
+      const upcoming = keys.filter(k => k >= todayIso);
+      const nextIso = upcoming[0] || keys[0] || "";
+
+      const container = document.getElementById("rozpisCards");
+      if (!keys.length) {
+        container.innerHTML = `<div class="card"><span style="color:var(--muted);">Zatím nejsou zadány žádné termíny.</span></div>`;
+        return;
+      }
+
+      container.innerHTML = keys.map(iso => {
+        const entry = ROZPIS[iso] || {};
+        const isNext = iso === nextIso;
+        const songIds = Array.isArray(entry.songs) ? entry.songs : [];
+        const songChips = songIds
+          .map(id => SONGS.find(s => Number(s.id) === Number(id)))
+          .filter(Boolean)
+          .map(s => `<a class="song-link" href="./zpevnik.html?song=${encodeURIComponent(s.id)}"><span>${esc(s.title)}</span>${s.key ? `<span class="song-key">${esc(s.key)}</span>` : ""}</a>`)
+          .join("");
+
+        return `
+          <article class="card${isNext ? " next" : ""}">
+            <div class="card-top">
+              <div class="card-date">${esc(formatCzDate(iso))}</div>
+              ${isNext ? `<span class="pill-next">Nejbližší pátek</span>` : ""}
+            </div>
+            <div class="leader">Vedoucí chval: <strong>${esc(entry.leader || "zatím neurčeno")}</strong></div>
+            <div class="songs">${songChips || `<span style="color:var(--muted);font-size:14px;">Písně zatím nejsou vybrány.</span>`}</div>
+            ${entry.note ? `<div class="note">${esc(entry.note)}</div>` : ""}
+            <div class="card-admin${isAdmin ? " on" : ""}">
+              <button class="btn small" type="button" onclick="openDateModal('${esc(iso)}')">Upravit termín</button>
+              <button class="btn small danger" type="button" onclick="deleteDateEntry('${esc(iso)}')">Smazat termín</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openDateModal(isoKey) {
+      editingDateKey = isoKey;
+      const existing = isoKey ? (ROZPIS[isoKey] || {}) : {};
+      document.getElementById("dateModalTitle").textContent = isoKey ? `Upravit termín (${isoKey})` : "Nový termín";
+      document.getElementById("dtDate").value = isoKey || "";
+      document.getElementById("dtLeader").value = existing.leader || "";
+      document.getElementById("dtNote").value = existing.note || "";
+      draftDateSongs = Array.isArray(existing.songs) ? existing.songs.map(Number) : [];
+      document.getElementById("dtSongSearch").value = "";
+      renderSelectedSongs();
+      renderSongPicker();
+      document.getElementById("dateModal").classList.add("on");
+    }
+
+    function renderSelectedSongs() {
+      const box = document.getElementById("dtSelectedSongs");
+      if (!draftDateSongs.length) {
+        box.innerHTML = `<span style="font-size:12px;color:var(--muted);">Žádné vybrané písně.</span>`;
+        return;
+      }
+      box.innerHTML = draftDateSongs.map((id, idx) => {
+        const s = SONGS.find(x => Number(x.id) === Number(id));
+        if (!s) return "";
+        return `<span class="song-link" style="padding:4px 9px;font-size:12px;">${idx + 1}. ${esc(s.title)} <button type="button" onclick="removeDraftSong(${idx})" style="background:none;border:none;color:var(--danger);padding:0 2px;">✕</button></span>`;
+      }).join("");
+    }
+
+    function removeDraftSong(idx) {
+      draftDateSongs.splice(idx, 1);
+      renderSelectedSongs();
+    }
+
+    function renderSongPicker() {
+      const q = document.getElementById("dtSongSearch").value.trim().toLowerCase();
+      const list = SONGS
+        .filter(s => !q || (s.title + " " + s.sub).toLowerCase().includes(q))
+        .sort((a, b) => a.title.localeCompare(b.title, "cs"));
+      document.getElementById("dtSongPicker").innerHTML = list.map(s => `
+        <div class="pick" onclick="addDraftSong(${s.id})">
+          <span>${esc(s.title)}${s.sub ? `<span class="s">${esc(s.sub)}</span>` : ""}</span>
+          <span class="k">${esc(s.key || "Text")}</span>
+        </div>
+      `).join("");
+    }
+
+    function addDraftSong(id) {
+      if (!draftDateSongs.includes(Number(id))) {
+        draftDateSongs.push(Number(id));
+        renderSelectedSongs();
+      }
+    }
+
+    function saveDateEntry() {
+      const newIso = document.getElementById("dtDate").value.trim();
+      if (!newIso) {
+        toast("Vyber datum.");
+        return;
+      }
+      if (editingDateKey && editingDateKey !== newIso) {
+        delete ROZPIS[editingDateKey];
+      }
+      ROZPIS[newIso] = {
+        leader: document.getElementById("dtLeader").value.trim(),
+        songs: draftDateSongs.slice(),
+        note: document.getElementById("dtNote").value.trim()
+      };
+      markDirty("r");
+      closeModal("dateModal");
+      render();
+      toast("Termín uložen do rozpracovaných změn.");
+    }
+
+    function deleteDateEntry(iso) {
+      if (!confirm(`Opravdu smazat termín ${iso}?`)) return;
+      delete ROZPIS[iso];
+      markDirty("r");
+      render();
+      toast("Termín smazán.");
+    }
+
+    function openImportModal() {
+      document.getElementById("importModal").classList.add("on");
+    }
+
+    function getGhConfig() {
+      return {
+        owner: localStorage.getItem("kurim_gh_owner") || "krestane-kurim-mladez",
+        repo: localStorage.getItem("kurim_gh_repo") || "rozpis-chval",
+        branch: localStorage.getItem("kurim_gh_branch") || "main",
+        token: localStorage.getItem("kurim_gh_token") || ""
+      };
+    }
+
+    function saveToGitHub() {
+      const cfg = getGhConfig();
+      if (!cfg.token) {
+        document.getElementById("ghOwner").value = cfg.owner;
+        document.getElementById("ghRepo").value = cfg.repo;
+        document.getElementById("ghBranch").value = cfg.branch;
+        document.getElementById("ghToken").value = cfg.token;
+        document.getElementById("ghModal").classList.add("on");
+        return;
+      }
+      pushFilesToGitHub(cfg);
+    }
+
+    function saveGhConfigAndPush() {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const branch = document.getElementById("ghBranch").value.trim() || "main";
+      const token = document.getElementById("ghToken").value.trim();
+      if (!owner || !repo || !token) {
+        toast("Vyplň vlastníka, repozitář i token.");
+        return;
+      }
+      localStorage.setItem("kurim_gh_owner", owner);
+      localStorage.setItem("kurim_gh_repo", repo);
+      localStorage.setItem("kurim_gh_branch", branch);
+      localStorage.setItem("kurim_gh_token", token);
+      closeModal("ghModal");
+      pushFilesToGitHub({ owner, repo, branch, token });
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function ghPutFile(cfg, path, contentText, message) {
+      const baseUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+      let sha = null;
+      const getRes = await fetch(`${baseUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
+        headers: { Authorization: `Bearer ${cfg.token}`, Accept: "application/vnd.github+json" }
+      });
+      if (getRes.ok) {
+        const info = await getRes.json();
+        sha = info.sha;
+      }
+      const putRes = await fetch(baseUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message,
+          content: toBase64Utf8(contentText),
+          branch: cfg.branch,
+          ...(sha ? { sha } : {})
+        })
+      });
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `Chyba GitHub API (${putRes.status})`);
+      }
+    }
+
+    async function pushFilesToGitHub(cfg) {
+      try {
+        toast("Nahrávám na GitHub...");
+        const rozpisSource = "window.ROZPIS_DATA = " + JSON.stringify(ROZPIS, null, 2) + ";
+";
+        const songsNormalized = SONGS.map(s => ({
+          id: Number(s.id),
+          title: s.title || "",
+          subtitle: s.sub || "",
+          category: s.category || "Chvály",
+          key: s.key || "bez",
+          capo: s.capo || "",
+          content: s.content || ""
+        }));
+        const songsSource = "window.ZPEVNIK_DATA = " + JSON.stringify(songsNormalized, null, 2) + ";
+";
+
+        if (dirtyRozpis) {
+          await ghPutFile(cfg, "rozpis-data.js", rozpisSource, "Aktualizace rozpis-data.js");
+        }
+        if (dirtySongs) {
+          await ghPutFile(cfg, "zpevnik-data.js", songsSource, "Aktualizace zpevnik-data.js");
+        }
+        if (!dirtyRozpis && !dirtySongs) {
+          await ghPutFile(cfg, "rozpis-data.js", rozpisSource, "Synchronizace rozpis-data.js");
+        }
+
+        dirtyRozpis = false;
+        dirtySongs = false;
+        markDirty("");
+        toast("Uloženo na GitHub.");
+      } catch (e) {
+        toast("Uložení selhalo: " + (e.message || "chyba"));
+      }
+    }
+
+    /* ====== SPRÁVA ZPĚVNÍKU ====== */
+    let editId = null;
+    function openSongbook() {
+      document.getElementById("sbSearch").value = "";
+      document.getElementById("sbModal").classList.add("on");
+      renderSongbook();
+    }
+    function renderSongbook() {
+      const q = document.getElementById("sbSearch").value.trim().toLowerCase();
+      document.getElementById("sbList").innerHTML = SONGS
+        .filter(x => !q || (x.title + " " + x.sub).toLowerCase().includes(q))
+        .sort((a, b) => a.title.localeCompare(b.title, "cs"))
+        .map(x => `<div class="pick" onclick="editSong(${x.id})"><span>${esc(x.title)}<span class="s">${x.content ? "text je vložený" : "bez textu"}</span></span><span class="k">${esc(x.key)}</span></div>`)
+        .join("");
+    }
+    function editSong(id) {
+      editId = id;
+      const x = id ? SONGS.find(y => Number(y.id) === Number(id)) : { title: "", sub: "", category: "Chvály", key: "", capo: "", content: "" };
+      document.getElementById("edHead").textContent = id ? "Upravit píseň" : "Nová píseň";
+      document.getElementById("edTitle").value = x.title;
+      document.getElementById("edSub").value = x.sub;
+      document.getElementById("edCat").value = x.category || "Chvály";
+      document.getElementById("edKey").value = x.key;
+      document.getElementById("edCapo").value = x.capo;
+      document.getElementById("edContent").value = x.content;
+      document.getElementById("edDel").style.display = id ? "" : "none";
+      document.getElementById("editModal").classList.add("on");
+    }
+    function applySong() {
+      const title = document.getElementById("edTitle").value.trim();
+      if (!title) { toast("Vyplň název."); return; }
+      const v = {
+        title,
+        sub: document.getElementById("edSub").value.trim(),
+        category: document.getElementById("edCat").value || "Chvály",
+        key: document.getElementById("edKey").value.trim(),
+        capo: document.getElementById("edCapo").value.trim(),
+        content: document.getElementById("edContent").value
+      };
+      if (editId) Object.assign(SONGS.find(y => Number(y.id) === Number(editId)), v);
+      else SONGS.push({ id: Math.max(0, ...SONGS.map(y => Number(y.id) || 0)) + 1, ...v });
+      markDirty("s");
+      closeModal("editModal");
+      renderSongbook();
+      render();
+    }
+    function deleteSong() {
+      if (!confirm("Opravdu smazat píseň? Zmizí i z rozpisů.")) return;
+      SONGS.splice(SONGS.findIndex(y => Number(y.id) === Number(editId)), 1);
+      markDirty("s");
+      closeModal("editModal");
+      renderSongbook();
+      render();
+    }
+    function doImport() {
+      const t = document.getElementById("importText").value;
+      try {
+        const arr = new Function("return " + t.slice(t.indexOf("["), t.lastIndexOf("]") + 1))();
+        arr.forEach(o => {
+          const n = {
+            id: Number(o.id),
+            title: o.title || "",
+            sub: o.subtitle || o.sub || "",
+            category: o.category || "Chvály",
+            key: o.key === "bez" ? "" : (o.key || ""),
+            capo: o.capo || "",
+            content: o.content || ""
+          };
+          const i = SONGS.findIndex(y => Number(y.id) === n.id);
+          if (i < 0) SONGS.push(n); else SONGS[i] = n;
+        });
+        markDirty("s");
+        closeModal("importModal");
+        document.getElementById("importText").value = "";
+        renderSongbook();
+        render();
+        toast(`Importováno ${arr.length} písní. Nezapomeň dát Uložit změny.`);
+      } catch (e) {
+        toast("Import se nepovedl, zkontroluj vložený kód.");
+      }
+    }
+
+    /* ====== ČTEČKA PÍSNĚ ====== */
+    const SCALE = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "B", "H"];
+    const NIDX = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, B: 10, Bb: 10, H: 11 };
+    let rdSong = null, rdSteps = 0;
+    function trChord(line, n) {
+      return line.replace(/([A-H][#b]?)([^\/\s\)\]]*)(?:\/([A-H][#b]?))?/g, (_, r, suf, b) => {
+        const R = r in NIDX ? SCALE[(NIDX[r] + n + 120) % 12] : r;
+        const B = b ? ("/" + (b in NIDX ? SCALE[(NIDX[b] + n + 120) % 12] : b)) : "";
+        return R + suf + B;
+      });
+    }
+    function isChords(line) {
+      const t = line.trim().replace(/[|\(\)\/\-…\.0-9xX:]/g, " ").trim();
+      if (!t) return false;
+      const k = t.split(/\s+/), re = /^[A-H][#b]?(m|mi|min|maj|dim|aug|sus|add)?[0-9]*$/;
+      return k.filter(x => re.test(x)).length / k.length >= 0.6;
+    }
+    function openReader(id) {
+      rdSong = SONGS.find(x => Number(x.id) === Number(id));
+      rdSteps = 0;
+      document.getElementById("readerModal").classList.add("on");
+      drawReader();
+    }
+    function rdTr(d) {
+      rdSteps += d;
+      drawReader();
+    }
+    function drawReader() {
+      const x = rdSong;
+      document.getElementById("rdTitle").textContent = x.title;
+      document.getElementById("rdKey").textContent = (x.key ? trChord(x.key, rdSteps) : "") + (x.capo ? " · " + x.capo : "");
+      document.getElementById("rdBody").innerHTML = x.content.split("
+").map(l => {
+        const t = l.trim();
+        if (/^\[.*\]$/.test(t)) return `<div style="margin-top:14px;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase">${esc(t.slice(1, -1))}</div>`;
+        if (x.key && isChords(l)) return `<div style="font:700 14px monospace;color:var(--accent);white-space:pre-wrap">${esc(trChord(l, rdSteps))}</div>`;
+        return `<div style="white-space:pre-wrap">${esc(l) || "&nbsp;"}</div>`;
+      }).join("");
+    }
+
+    let tt;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("on");
+      clearTimeout(tt);
+      tt = setTimeout(() => el.classList.remove("on"), 2800);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") document.querySelectorAll(".modal.on").forEach(m => m.classList.remove("on"));
     });
-    markDirty("s"); closeModal("importModal"); document.getElementById("importText").value="";
-    renderSongbook(); render(); toast(`Importováno ${arr.length} písní. Nezapomeň dát Uložit změny.`);
-  }catch(e){ toast("Import se nepovedl, zkontroluj vložený kód."); }
-}
 
-/* ====== ČTEČKA PÍSNĚ ====== */
-const SCALE=['C','C#','D','D#','E','F','F#','G','G#','A','B','H'];
-const NIDX={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,B:10,Bb:10,H:11};
-let rdSong=null, rdSteps=0;
-function trChord(line,n){
-  return line.replace(/\b([A-H][#b]?)([^\/\s\)\]]*)(?:\/([A-H][#b]?))?/g,(_,r,suf,b)=>{
-    const R=r in NIDX?SCALE[(NIDX[r]+n+120)%12]:r;
-    const B=b?('/'+(b in NIDX?SCALE[(NIDX[b]+n+120)%12]:b)):'';
-    return R+suf+B;});
-}
-function isChords(line){
-  const t=line.trim().replace(/[|\(\)\/\-…\.0-9xX:]/g,' ').trim(); if(!t) return false;
-  const k=t.split(/\s+/), re=/^[A-H][#b]?(m|mi|min|maj|dim|aug|sus|add)?[0-9]*$/;
-  return k.filter(x=>re.test(x)).length/k.length>=.6;
-}
-function openReader(id){ rdSong=SONGS.find(x=>x.id===id); rdSteps=0; document.getElementById("readerModal").classList.add("on"); drawReader(); }
-function rdTr(d){ rdSteps+=d; drawReader(); }
-function drawReader(){
-  const x=rdSong; document.getElementById("rdTitle").textContent=x.title;
-  document.getElementById("rdKey").textContent=(x.key?trChord(x.key,rdSteps):"")+(x.capo?" · "+x.capo:"");
-  document.getElementById("rdBody").innerHTML=x.content.split("\n").map(l=>{
-    const t=l.trim();
-    if(/^\[.*\]$/.test(t)) return `<div style="margin-top:14px;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase">${esc(t.slice(1,-1))}</div>`;
-    if(x.key && isChords(l)) return `<div style="font:700 14px monospace;color:var(--accent);white-space:pre-wrap">${esc(trChord(l,rdSteps))}</div>`;
-    return `<div style="white-space:pre-wrap">${esc(l)||"&nbsp;"}</div>`;
-  }).join("");
-}
-
-let tt;
-function toast(msg){
-  const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("on");
-  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2800);
-}
-
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".modal.on").forEach(m=>m.classList.remove("on")); });
-render();
-</script>
+    syncAdminUI();
+    render();
+  </script>
 </body>
 </html>
