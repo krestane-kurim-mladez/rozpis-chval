@@ -1,0 +1,169 @@
+{
+  "updatedAt": "2026-12-04T00:08:08.555Z",
+  "schedule": [
+    {
+      "id": "2026-12-04",
+      "year": 2026,
+      "month": 11,
+      "day": 4,
+      "monthGenitive": "prosince",
+      "isThisWeek": true,
+      "leader": "Sasha Iliushchenko",
+      "songIds": [
+        "tebe-znat",
+        "ty-jsi-vsim-co-mam"
+      ]
+    },
+    {
+      "id": "2026-12-11",
+      "year": 2026,
+      "month": 11,
+      "day": 11,
+      "monthGenitive": "prosince",
+      "isThisWeek": false,
+      "leader": "Grace Kolaříková",
+      "songIds": []
+    },
+    {
+      "id": "2026-12-18",
+      "year": 2026,
+      "month": 11,
+      "day": 18,
+      "monthGenitive": "prosince",
+      "isThisWeek": false,
+      "leader": "Sasha Iliushchenko",
+      "songIds": []
+    },
+    {
+      "id": "2026-12-25",
+      "year": 2026,
+      "month": 11,
+      "day": 25,
+      "monthGenitive": "prosince",
+      "isThisWeek": false,
+      "leader": "Grace Kolaříková",
+      "songIds": [
+        "nadherny-vanocni",
+        "lid-ktery-chodi-v-temnotach"
+      ]
+    },
+    {
+      "id": "2027-01-01",
+      "year": 2027,
+      "month": 0,
+      "day": 1,
+      "monthGenitive": "ledna",
+      "isThisWeek": false,
+      "leader": "Sasha Iliushchenko",
+      "songIds": [
+        "prijd-prameni-pozehnani"
+      ]
+    },
+    {
+      "id": "2027-01-08",
+      "year": 2027,
+      "month": 0,
+      "day": 8,
+      "monthGenitive": "ledna",
+      "isThisWeek": false,
+      "leader": "Grace Kolaříková",
+      "songIds": [
+        "buh-jsouci",
+        "pane-diky"
+      ]
+    }
+  ],
+  "songs": [
+    {
+      "id": "tebe-znat",
+      "title": "Tebe znát",
+      "subtitle": "Knowing You",
+      "key": "C",
+      "pdfName": "Tebe znát_C.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nAm       F       C         F     G     C     Am      F       C     Am    G\nVšechno, čím jsem žil, zakládal si v tom, vše, co svět chce mít, za čím je shon,\nC      F       G       C       F     G     C     Am      F     C     Am    Gsus4  G\nz čeho měl jsem zisk, za nic pokládám. Vše jsem o-dep-sal, vždyť Ty jsi víc.\n\nCHORUS:\nF     G     C     F     G     C       Am      Em/G    F\nTebe znát, Pane, Tebe znát, Ježíši nejdražší!\nC       F       C      F      C       F       C       G\nTy jsi vše, radost má, spravedlnost, moudrost má, Pane, mám Tě rád.\n\nVERSE 2:\nAm       F       C         F     G     C     Am      F       C     Am    G\nV srdci touhu mám stále víc Tě znát, v Tobě zů-stá-vat a být jen Tvůj,\nC      F       G       C       F     G     C     Am      F     C     Am    Gsus4  G\nzískat ví-rou jen spravedl-nost Tvou, která zdarma je, ne zásluhou.\n\nVERSE 3:\nAm       F       C         F     G     C     Am      F       C     Am    G\nPoznávat chci moc Tvého vzkříšení, v utr-pe-ní stát Ti stále blíž,\nC      F       G       C       F     G     C     Am      F     C     Am    Gsus4  G\nv smrti ztotožněn s Tebou, Pane můj, dojít vzkříšení a věčně žít."
+    },
+    {
+      "id": "ty-jsi-vsim-co-mam",
+      "title": "Ty jsi vším, co mám",
+      "subtitle": "All I Have Is Christ",
+      "key": "C",
+      "pdfName": "Ty jsi vším, co mám_C.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nC                 G/B       Am7          F               G\nKdysi ztracen v temnotách, bez naděje jsem v hříchu stál,\nC                 G/B       Am7          F        G      C\nsám sobě pánem chtěl jsem být, však netušil, že mířím v pád.\nAm                F         C            G\nKdyž Bůh mě v lásce probudil a ukázal mi kříž,\nAm                F         C            G       C\nkde Ježíš život za mě dal, tam smyl můj každý hřích.\n\nCHORUS:\nF        C        G        Am       F        C        G\nAleluja! Vše, co mám, je Kristus! Aleluja! Ježíš je můj Pán!\nF        C        G        Am       F        G        C\nAleluja! Vše, co mám, je Kristus! Ty jsi vším, co mám.\n\nVERSE 2:\nC                 G/B       Am7          F               G\nTeď toužím jenom pro Tě žít a nést Tvou slávu do všech dnů,\nC                 G/B       Am7          F        G      C\nvždyť Tvoje milost drží mě a vede domů k nebesům."
+    },
+    {
+      "id": "buh-jsouci",
+      "title": "Bůh jsoucí",
+      "subtitle": "Great I Am",
+      "key": "A",
+      "pdfName": "Bůh jsoucí_A.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nA                 F#m7              D                 E\nChci být blízko Tvým nádvořím, kde andělé zpívají: Svatý jsi!\nA                 F#m7              D                 E\nChci být tam, kde Tvá sláva září a každý klaní se před Tebou.\n\nCHORUS:\nA                 E                 F#m7              D\nAleluja, svatý, svatý, Bůh všemohoucí, veliký Jsem!\nA                 E                 F#m7              D\nHoden chvály, Pán všech pánů, Bůh jsoucí, král navěky!\n\nBRIDGE:\nF#m7              D                 A                 E\nHory se chvějí před Tebou, démoni prchají před jménem Tvým,\nF#m7              D                 A                 E\nnic neobstojí před mocí Tvou, Ty jsi Bůh jsoucí, veliký Jsem!"
+    },
+    {
+      "id": "z-tve-ruky-pane-muj",
+      "title": "Z Tvé ruky, Pane můj",
+      "subtitle": "Chvály Kuřim",
+      "key": "F",
+      "pdfName": "Z Tvé ruky, Pane můj_F.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nF                 C/E               Dm7               Bb\nZ Tvé ruky, Pane můj, přijímám každý den, Tvá milost nová je každé ráno.\nF                 C/E               Dm7       C       Bb\nI když jde cesta tmou, Ty zůstáváš můj hrad, v Tobě mám pokoj svůj a bezpečí.\n\nCHORUS:\nF                 C                 Dm7               Bb\nChválím Tě, Pane můj, za věrnost Tvou, za kříž, kde smyl jsi vinu mou.\nF                 C                 Bb        C       F\nTy jsi má skála, má spása i štít, navěky s Tebou chci žít."
+    },
+    {
+      "id": "prijd-prameni-pozehnani",
+      "title": "Přijď, prameni požehnání",
+      "subtitle": "Come Thou Fount",
+      "key": "C",
+      "pdfName": "Přijď, prameni požehnání_C.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nC                 G                 F        G        C\nPřijď, prameni požehnání, nalaď srdce k chválám Tvým,\nC                 G                 F        G        C\nproudy milosti bez ustání volají k písním vděčným.\nAm                Em                F        G        C\nNauč mě zpívat chvalozpěv, jaký zní u trůnu Tvého,\nAm                Em                F        G        C\nstojím na skále spásy Tvé, dílo milosrdenství Tvého.\n\nVERSE 2:\nC                 G                 F        G        C\nAž sem Pán mi pomáhal, v Jeho síle dále jdu,\nC                 G                 F        G        C\nv bezpečí mě dovede do nebeského domova.\nAm                Em                F        G        C\nJežíš našel mě zbloudilého daleko od ovčince,\nAm                Em                F        G        C\nvlastní krví mě vykoupil, zachránil mě z temnoty."
+    },
+    {
+      "id": "svaty-svaty-svaty-s-nami-jsi",
+      "title": "Svatý, svatý, svatý – S námi jsi",
+      "subtitle": "Holy, Holy, Holy / You Are With Us",
+      "key": "A",
+      "pdfName": "Svatý, svatý, svatý - S námi jsi_A.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nA        F#m      E        A        D        A        E\nSvatý, svatý, svatý, Pán Bůh všemohoucí, časně zrána Tobě píseň zpíváme.\nA        F#m      E        A        F#m      E        B        E\nSvatý, svatý, svatý, milosrdný, mocný, Bože v třech osobách, požehnaný.\n\nCHORUS:\nA                 D                 F#m               E\nS námi jsi, Bůh Immanuel, s námi jsi, Král věků všech,\nD                 A/C#              Bm7               E\nsláva Tvá naplňuje zem, svatý jsi, Pane, navěky!"
+    },
+    {
+      "id": "pane-diky",
+      "title": "Pane díky",
+      "subtitle": "Jesus Thank You",
+      "key": "E",
+      "pdfName": "Pane díky_E.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nE                 B/D#              C#m7              A\nKříž, kde se setkal spravedlivý hněv a nekonečná milost Tvá,\nE                 B/D#              C#m7     B        A\ntam skončil můj strach a začal nový život v odpuštění Tvém.\n\nCHORUS:\nE                 B                 C#m7              A\nPane, díky za krev prolitou, Pane, díky za milost Tvou,\nE                 B                 A        B        E\nbyl jsem nepřítelem Tvým, teď u Tvého stolu smím jako dítě stát."
+    },
+    {
+      "id": "vecne-haleluja",
+      "title": "Věčné haleluja",
+      "subtitle": "Endless Hallelujah",
+      "key": "F",
+      "pdfName": "Věčné haleluja_F.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nF                 Bb                Dm7               C\nAž přijde den a síla opustí mě, až skončí běh a nastane můj čas,\nF                 Bb                Dm7      C        Bb\nmá duše dál bude zpívat chválu Tobě, po věky věků, navždy bez konce.\n\nCHORUS:\nF                 C                 Dm7               Bb\nVěčné haleluja ať zní k slávě Tvé, sláva a čest Tobě, Králi králů!\nF                 C                 Dm7      C        Bb\nVěčné haleluja zní z našich srdcí, Ty jsi hoden chvály navěky!"
+    },
+    {
+      "id": "nadherny-vanocni",
+      "title": "Nádherný",
+      "subtitle": "Vánoční chvála",
+      "key": "A",
+      "pdfName": "Nádherný_A.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "content": "VERSE 1:\nA                 D/A               A                 E/G#\nV tiché noci hvězda září nad Betlémem, Král se narodil,\nF#m7              D                 A                 E\nSlovo tělem stalo se a přišlo mezi nás, světlo v temnotách.\n\nCHORUS:\nA                 E                 F#m7              D\nNádherný, Rádce, Bůh silný, Otec věčnosti, Kníže pokoje,\nA                 E                 D        E        A\nsláva na výsostech Bohu a na zemi pokoj lidem dobré vůle."
+    },
+    {
+      "id": "lid-ktery-chodi-v-temnotach",
+      "title": "Lid, který chodí v temnotách (Noty a akordy)",
+      "subtitle": "PDF dokument z Drive složky (bez přepisování)",
+      "key": "Dm",
+      "pdfName": "Lid ktery chodi v temnotach NOTY a AKORDY.pdf",
+      "pdfUrl": "https://drive.google.com/drive/folders/1tkVEycdegQAEnHLhVMyYlzLngfh8-qkL",
+      "pdfOnly": true,
+      "content": ""
+    }
+  ]
+}
