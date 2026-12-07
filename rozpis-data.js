@@ -3,6 +3,6 @@
 window.ROZPIS_DATA = {
   "2026-11-27": {"leader":"Grace Kolaříková","songs":[11],"note":""},
   "2026-12-04": {"leader":"Sasha Iliushchenko","songs":[15,30],"note":""},
-  "2026-12-11": {"leader":"Sasha Iliushchenko","songs":[37,29,27],"note":""},
+  "2026-12-11": {"leader":"Sasha Iliushchenko","songs":[37,29],"note":""},
   "2026-12-18": {"leader":"Grace Kolaříková","songs":[4],"note":""}
 };
